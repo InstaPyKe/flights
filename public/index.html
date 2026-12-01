@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ALMAI PREDICTOR — Interactive Static Football Intelligence, Verified Schedules, Historical Results & Statistical AI Estimates." />
+  <title>ALMAI PREDICTOR — Interactive Football AI</title>
+  <style>
+    :root {
+      --navy-bg: #050b1d;
+      --navy-surface: #0a142d;
+      --navy-card: #0f1c38;
+      --navy-elevated: #16274a;
+      --border: #1e3561;
+      --border-glow: rgba(244, 197, 66, 0.5);
+      --green: #35f000;
+      --green-soft: rgba(53, 240, 0, 0.14);
+      --gold: #f4c542;
+      --gold-soft: rgba(244, 197, 66, 0.15);
+      --sky: #38bdf8;
+      --white: #f5f7fc;
+      --text-2: #9baac0;
+      --text-3: #64748b;
+      --danger: #ff4d58;
+      --radius: 14px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(900px 520px at 90% -10%, rgba(53, 240, 0, 0.10), transparent 60%),
+        radial-gradient(760px 480px at 10% 10%, rgba(244, 197, 66, 0.09), transparent 60%),
+        var(--navy-bg);
+      color: var(--white);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.85em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Sticky Top Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 11, 29, 0.90);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none !important;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(140deg, #132b5e, #081533);
+      border: 1.4px solid var(--border-glow);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      box-shadow: 0 0 20px rgba(53, 240, 0, 0.18);
+    }
+
+    .brand-title {
+      display: block;
+      color: var(--white);
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.07em;
+    }
+    .brand-title em { font-style: normal; color: var(--green); }
+    .brand-sub {
+      display: block;
+      color: var(--text-2);
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      color: var(--text-2);
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 8px;
+      transition: all 0.16s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.07);
+      text-decoration: none;
+    }
+    .nav-cta {
+      background: var(--gold);
+      color: #050b1d !important;
+      font-weight: 900;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 9px;
+      cursor: pointer;
+    }
+    .nav-toggle span { display: block; width: 20px; height: 2px; background: var(--white); }
+
+    /* Freshness Strip */
+    .freshness-bar {
+      background: var(--navy-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+      font-size: 0.82rem;
+    }
+    .freshness-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .freshness-left, .freshness-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      background: var(--gold);
+    }
+    .pulse-dot.fresh {
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(53, 240, 0, 0.6);
+      animation: pulse 2s infinite;
+    }
+    .pulse-dot.error { background: var(--danger); }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(53, 240, 0, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(53, 240, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(53, 240, 0, 0); }
+    }
+
+    .tz-switcher {
+      display: inline-flex;
+      background: var(--navy-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .tz-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-2);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .tz-btn.active {
+      background: var(--navy-elevated);
+      color: var(--gold);
+    }
+
+    .meta-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--navy-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 17px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease, background 0.16s ease;
+      text-decoration: none !important;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 0.76rem; border-radius: 8px; }
+    .btn-green { background: var(--green); color: #050b1d; }
+    .btn-gold { background: var(--gold); color: #050b1d; }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--white); }
+    .btn-outline-green {
+      background: var(--green-soft);
+      border-color: rgba(53, 240, 0, 0.45);
+      color: var(--green);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(53, 240, 0, 0.45); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(244, 197, 66, 0.5); }
+    .badge-muted { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .badge-danger { background: rgba(255, 77, 88, 0.16); color: var(--danger); border: 1px solid rgba(255, 77, 88, 0.45); }
+
+    /* Banners */
+    .state-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.87rem;
+    }
+    .state-banner[hidden] { display: none; }
+    .state-loading { background: rgba(53, 240, 0, 0.08); border: 1px solid rgba(53, 240, 0, 0.35); }
+    .state-error { background: rgba(255, 77, 88, 0.14); border: 1px solid rgba(255, 77, 88, 0.5); color: #ffd4d7; }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(53, 240, 0, 0.25);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 24px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(244, 197, 66, 0.45);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 1.14;
+      font-weight: 900;
+    }
+    .text-green { color: var(--green); }
+    .text-gold { color: var(--gold); }
+    .text-sky { color: var(--sky); }
+    .hero-lead { color: var(--text-2); margin: 0 0 20px; font-size: 0.98rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .hero-note { font-size: 0.76rem; color: var(--text-3); margin: 0; }
+
+    /* Glass & Surface Cards */
+    .card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-glass {
+      background: linear-gradient(155deg, rgba(16, 30, 58, 0.96), rgba(7, 15, 34, 0.96));
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+    .kpi-box {
+      background: var(--navy-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .kpi-label { font-size: 0.67rem; font-weight: 800; color: var(--text-3); letter-spacing: 0.06em; }
+    .kpi-val { font-size: 1.45rem; font-weight: 900; margin-top: 2px; }
+    .meta-list {
+      font-size: 0.79rem;
+      color: var(--text-2);
+      display: grid;
+      gap: 4px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    /* Interactive Workspace Tabs + Filter Dock */
+    .workspace-section { padding: 12px 0 34px; }
+    .workspace-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+    .w-tab {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      padding: 10px 15px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .w-tab:hover { border-color: var(--gold); color: var(--white); }
+    .w-tab.active {
+      background: linear-gradient(135deg, rgba(53, 240, 0, 0.18), rgba(244, 197, 66, 0.12));
+      border-color: var(--green);
+      color: var(--white);
+      box-shadow: 0 0 16px rgba(53, 240, 0, 0.14);
+    }
+    .w-tab .tab-count {
+      background: rgba(255, 255, 255, 0.10);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+
+    .filter-dock {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 0.9fr 0.95fr 0.9fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+    .f-group { display: flex; flex-direction: column; gap: 4px; }
+    .f-group label {
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--text-2);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .f-group input, .f-group select {
+      width: 100%;
+      background: var(--navy-bg);
+      color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 0.84rem;
+    }
+    .f-group input:focus, .f-group select:focus { outline: none; border-color: var(--gold); }
+
+    .league-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .league-pill {
+      background: var(--navy-surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .league-pill:hover { border-color: var(--gold); color: var(--white); }
+    .league-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #050b1d;
+      font-weight: 900;
+    }
+
+    /* Live Notice & Backtest Strip */
+    .live-notice {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(244, 197, 66, 0.08);
+      border: 1px solid rgba(244, 197, 66, 0.42);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .live-notice p { margin: 2px 0 0; font-size: 0.83rem; color: var(--text-2); }
+
+    .backtest-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .bt-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+    .bt-box {
+      background: var(--navy-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      min-width: 92px;
+      text-align: center;
+    }
+    .bt-box span { display: block; font-size: 0.66rem; color: var(--text-3); text-transform: uppercase; font-weight: 800; }
+    .bt-box strong { color: var(--green); font-size: 1rem; }
+
+    /* Cards Grid */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { margin: 0; font-size: 1.35rem; font-weight: 900; }
+    .section-sub { margin: 3px 0 0; color: var(--text-2); font-size: 0.85rem; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 14px;
+    }
+
+    .match-card {
+      background: linear-gradient(180deg, rgba(17, 31, 61, 0.96), rgba(11, 22, 46, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: transform 0.15s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .match-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-2);
+    }
+
+    .teams-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    .team-name { font-weight: 800; font-size: 0.94rem; }
+    .team-name.away { text-align: right; }
+    .team-code {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 900;
+      color: var(--text-3);
+      letter-spacing: 0.06em;
+    }
+    .center-pill {
+      background: var(--navy-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: var(--gold);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Interactive 1X2 Probability Picker Buttons */
+    .prob-bar {
+      display: flex;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--navy-bg);
+    }
+    .p-h { background: var(--green); }
+    .p-d { background: var(--gold); }
+    .p-a { background: var(--sky); }
+
+    .pick-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .pick-btn {
+      background: var(--navy-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 4px;
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      transition: all 0.14s ease;
+    }
+    .pick-btn span { font-size: 0.68rem; color: var(--text-2); font-weight: 800; }
+    .pick-btn strong { font-size: 0.84rem; font-weight: 900; }
+    .pick-btn:hover { border-color: var(--gold); }
+    .pick-btn.selected {
+      background: var(--green);
+      border-color: var(--green);
+      color: #050b1d;
+    }
+    .pick-btn.selected span { color: #050b1d; }
+
+    .extras-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.72rem; }
+    .chip {
+      background: var(--navy-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      color: var(--text-2);
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-3);
+    }
+
+    /* Jackpot Interactive Panel */
+    .jackpot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+    }
+    .jackpot-legs { display: grid; gap: 8px; margin-top: 10px; }
+    .leg-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--navy-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .jackpot-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .jackpot-stat strong { font-size: 1.28rem; }
+
+    /* Sections */
+    .content-section { padding: 30px 0; }
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .downloads-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .feature-list { padding-left: 18px; color: var(--text-2); font-size: 0.85rem; margin: 12px 0 18px; }
+    .feature-list li { margin-bottom: 6px; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--navy-card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-2);
+      font-size: 0.9rem;
+    }
+
+    /* Modal Inspector */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(2, 6, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #0d1b3a, #071024);
+      border: 1.5px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--white);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* Floating Jackpot Dock & Toast */
+    .floating-jackpot {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 150;
+      background: linear-gradient(135deg, #10244d, #091633);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+    .floating-jackpot[hidden] { display: none; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 250;
+      background: #0e2046;
+      border: 1px solid var(--green);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+    .toast[hidden] { display: none; }
+
+    .site-footer {
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+      background: var(--navy-surface);
+      padding: 20px 0;
+      font-size: 0.82rem;
+      color: var(--text-2);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .hero-grid, .jackpot-grid { grid-template-columns: 1fr; }
+      .filter-dock { grid-template-columns: repeat(2, 1fr); }
+      .f-search { grid-column: 1 / -1; }
+    }
+    @media (max-width: 760px) {
+      .nav-toggle { display: flex; }
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--navy-surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 18px;
+      }
+      .main-nav.open { display: flex; }
+      .filter-dock { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="ALMAI PREDICTOR Home">
+        <span class="brand-icon" aria-hidden="true">⚽</span>
+        <span>
+          <span class="brand-title">ALMAI <em>PREDICTOR</em></span>
+          <span class="brand-sub">STATIC CLOUDFLARE PAGES • FOOTBALL AI</span>
+        </span>
+      </a>
+
+      <button id="mobileNavToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#todays-matches" class="nav-link" data-jump-tab="today">Today</a>
+        <a href="#upcoming-fixtures" class="nav-link" data-jump-tab="upcoming">Upcoming</a>
+        <a href="#results" class="nav-link" data-jump-tab="results">Results</a>
+        <a href="#ai-predictions" class="nav-link" data-jump-tab="predictions">AI Predictions</a>
+        <a href="#jackpot-analysis" class="nav-link" data-jump-tab="jackpot">Jackpot</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#download-android" class="nav-link nav-cta">Get App</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Data Freshness & Timezone Bar -->
+  <div class="freshness-bar" role="status" aria-live="polite">
+    <div class="container freshness-inner">
+      <div class="freshness-left">
+        <span id="freshnessDot" class="pulse-dot"></span>
+        <span id="freshnessText">Loading static football metadata...</span>
+      </div>
+      <div class="freshness-right">
+        <div class="tz-switcher" role="group" aria-label="Timezone selector">
+          <button class="tz-btn active" data-tz="EAT" type="button">EAT (+3)</button>
+          <button class="tz-btn" data-tz="UTC" type="button">UTC</button>
+          <button class="tz-btn" data-tz="LOCAL" type="button">Local</button>
+        </div>
+        <span id="datasetVersion" class="meta-pill">v—</span>
+        <button id="refreshBtn" class="btn btn-sm btn-outline-green" type="button">↻ Refresh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading & Error Banners -->
+  <div class="container">
+    <div id="loadingBanner" class="state-banner state-loading" hidden>
+      <div><span class="spinner" aria-hidden="true"></span> &nbsp;Fetching static JSON datasets from <code>/data/*.json</code>...</div>
+    </div>
+    <div id="errorBanner" class="state-banner state-error" hidden>
+      <span id="errorMessage">Unable to load static datasets.</span>
+      <button id="retryBtn" class="btn btn-sm btn-gold" type="button">Retry</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HOME -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">OPENFOOTBALL CC0 • ZERO-BACKEND STATIC ARCHITECTURE</div>
+          <h1>Interactive Football Intelligence &amp; <span class="text-green">Statistical AI</span></h1>
+          <p class="hero-lead">
+            Verified schedules, permanently preserved historical results, and transparent Poisson
+            probability estimates — updated automatically by GitHub Actions and served globally
+            from Cloudflare Pages.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-green" data-jump-tab="predictions" type="button">Explore AI Predictions</button>
+            <button class="btn btn-gold" data-jump-tab="jackpot" type="button">Open Jackpot Analyzer</button>
+            <a href="#download-android" class="btn btn-ghost">Mobile Apps</a>
+          </div>
+          <p class="hero-note">
+            Every probability is a transparent statistical estimate from verified historical results — never a guaranteed outcome.
+          </p>
+        </div>
+
+        <div class="card-glass">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;font-weight:900;letter-spacing:0.08em;color:var(--text-2);">
+            <span>PUBLISHED DATASET TELEMETRY</span>
+            <span id="syncBadge" class="badge badge-gold">SYNCING</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">COMPETITIONS</div>
+              <div id="kpiCompetitions" class="kpi-val text-green">—</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">UPCOMING FIXTURES</div>
+              <div id="kpiUpcoming" class="kpi-val">—</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">HISTORICAL RESULTS</div>
+              <div id="kpiResults" class="kpi-val text-gold">—</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">AI ESTIMATES</div>
+              <div id="kpiPredictions" class="kpi-val text-green">—</div>
+            </div>
+          </div>
+          <div class="meta-list">
+            <div><strong>Source:</strong> <span id="metaSourceName">OpenFootball (football.json)</span></div>
+            <div><strong>License:</strong> <span id="metaSourceLicense">CC0 1.0 Public Domain</span></div>
+            <div><strong>Last Update:</strong> <span id="metaLastUpdated">—</span></div>
+            <div><strong>Live Feed:</strong> <span id="metaLiveStatus">Checking /data/live.json...</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MATCH & PREDICTION WORKSPACE -->
+    <section id="workspace" class="workspace-section">
+      <div class="container">
+        <!-- Section Anchor Targets for Deep Links -->
+        <div id="todays-matches"></div>
+        <div id="upcoming-fixtures"></div>
+        <div id="results"></div>
+        <div id="ai-predictions"></div>
+        <div id="jackpot-analysis"></div>
+
+        <!-- Workspace View Switcher -->
+        <div class="workspace-tabs" role="tablist" aria-label="Football views">
+          <button class="w-tab active" data-tab="predictions" role="tab" aria-selected="true" type="button">
+            ✨ AI Predictions <span id="tabCountPredictions" class="tab-count">0</span>
+          </button>
+          <button class="w-tab" data-tab="today" role="tab" aria-selected="false" type="button">
+            📅 Today's Matches <span id="tabCountToday" class="tab-count">0</span>
+          </button>
+          <button class="w-tab" data-tab="upcoming" role="tab" aria-selected="false" type="button">
+            🗓️ Upcoming Fixtures <span id="tabCountUpcoming" class="tab-count">0</span>
+          </button>
+          <button class="w-tab" data-tab="results" role="tab" aria-selected="false" type="button">
+            🏆 Results Archive <span id="tabCountResults" class="tab-count">0</span>
+          </button>
+          <button class="w-tab" data-tab="jackpot" role="tab" aria-selected="false" type="button">
+            🎰 Jackpot Analysis <span id="tabCountJackpot" class="tab-count">0</span>
+          </button>
+        </div>
+
+        <!-- Global Filter Dock -->
+        <div class="card filter-dock">
+          <div class="f-group f-search">
+            <label for="searchInput">Search (Press /)</label>
+            <input id="searchInput" type="search" placeholder="Search team, competition, or matchday..." autocomplete="off" />
+          </div>
+          <div class="f-group">
+            <label for="competitionFilter">Competition</label>
+            <select id="competitionFilter"><option value="ALL">All Competitions</option></select>
+          </div>
+          <div class="f-group">
+            <label for="dateFilter">Date (UTC)</label>
+            <input id="dateFilter" type="date" />
+          </div>
+          <div class="f-group">
+            <label for="statusFilter">Match Status</label>
+            <select id="statusFilter">
+              <option value="ALL">All Statuses</option>
+              <option value="UPCOMING">UPCOMING</option>
+              <option value="LIVE">LIVE</option>
+              <option value="HALF_TIME">HALF_TIME</option>
+              <option value="SECOND_HALF">SECOND_HALF</option>
+              <option value="EXTRA_TIME">EXTRA_TIME</option>
+              <option value="PENALTIES">PENALTIES</option>
+              <option value="FINISHED">FINISHED</option>
+              <option value="POSTPONED">POSTPONED</option>
+              <option value="CANCELLED">CANCELLED</option>
+              <option value="ABANDONED">ABANDONED</option>
+              <option value="SUSPENDED">SUSPENDED</option>
+              <option value="DATA_UNAVAILABLE">DATA_UNAVAILABLE</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="sortFilter">Sort By</label>
+            <select id="sortFilter">
+              <option value="kickoff">Kickoff Time</option>
+              <option value="confidence">Top Estimate %</option>
+              <option value="goals">Expected / Total Goals</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <button id="clearFiltersBtn" class="btn btn-sm btn-ghost" type="button">Reset</button>
+          </div>
+        </div>
+
+        <!-- Interactive Competition Quick Pills -->
+        <div id="leaguePills" class="league-pills"></div>
+
+        <!-- Honest Live-Data Service Status Banner (shown in Today & Live context) -->
+        <div id="liveNoticeCard" class="live-notice">
+          <div style="font-size:1.4rem;">📡</div>
+          <div style="flex:1;min-width:220px;">
+            <strong id="liveStatusTitle">Live-Data Service Status</strong>
+            <p id="liveStatusMessage">Checking /data/live.json...</p>
+          </div>
+          <span id="liveStatusPill" class="badge badge-muted">CHECKING</span>
+        </div>
+
+        <!-- Backtest Transparency Card (shown in AI Predictions tab) -->
+        <div id="backtestStrip" class="card backtest-strip">
+          <div style="max-width:640px;">
+            <strong class="text-gold">Transparent Historical Poisson Estimator &amp; Walk-Forward Backtest</strong>
+            <p id="predictionDisclaimer" style="margin:4px 0 0;color:var(--text-2);font-size:0.84rem;">
+              All probabilities are statistical estimates computed from verified historical OpenFootball results, not guaranteed outcomes.
+            </p>
+          </div>
+          <div class="bt-grid">
+            <div class="bt-box"><span>Evaluated</span><strong id="btEvaluated">—</strong></div>
+            <div class="bt-box"><span>Brier Score</span><strong id="btBrier">—</strong></div>
+            <div class="bt-box"><span>Log Loss</span><strong id="btLogLoss">—</strong></div>
+          </div>
+        </div>
+
+        <!-- Dynamic Active View Header -->
+        <div class="section-head">
+          <div>
+            <h2 id="activeViewTitle">AI Statistical Predictions</h2>
+            <p id="activeViewSub" class="section-sub">Tap 1, X, or 2 on any card to build a Jackpot slip, or click Inspect for full historical inputs.</p>
+          </div>
+          <span id="activeCountBadge" class="badge badge-gold">0 Items</span>
+        </div>
+
+        <!-- Cards Container (Predictions / Today / Upcoming / Results) -->
+        <div id="mainCardsGrid" class="cards-grid"></div>
+
+        <!-- Jackpot Interactive View (shown when Jackpot tab is active) -->
+        <div id="jackpotWorkspace" class="jackpot-grid" hidden>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <h3 style="margin:0;">Selected Accumulator Legs (<span id="jackpotLegCount">0</span>)</h3>
+              <div style="display:flex;gap:8px;">
+                <button id="copySlipBtn" class="btn btn-sm btn-outline-green" type="button">📋 Copy Slip</button>
+                <button id="clearJackpotBtn" class="btn btn-sm btn-ghost" type="button">Clear</button>
+              </div>
+            </div>
+            <div id="jackpotLegsList" class="jackpot-legs"></div>
+          </div>
+
+          <div class="card-glass">
+            <h3 style="margin:0 0 12px;">Joint Independent Estimate</h3>
+            <div class="jackpot-stat">
+              <span>Combined Probability</span>
+              <strong id="jackpotCombinedProb" class="text-green">0.00%</strong>
+            </div>
+            <div class="jackpot-stat">
+              <span>Implied Fair Multiplier</span>
+              <strong id="jackpotFairOdds" class="text-gold">—</strong>
+            </div>
+            <div style="margin-top:14px;">
+              <label for="simStakeInput" style="display:block;font-size:0.72rem;font-weight:800;color:var(--text-2);margin-bottom:5px;">
+                OPTIONAL STAKE SIMULATOR (KSh)
+              </label>
+              <input id="simStakeInput" type="number" min="10" step="10" value="100"
+                style="width:100%;background:var(--navy-bg);color:var(--white);border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:0.9rem;font-weight:800;" />
+              <div class="jackpot-stat" style="border-bottom:none;padding-bottom:0;">
+                <span>Implied Fair Return</span>
+                <strong id="simFairReturn" class="text-sky">—</strong>
+              </div>
+            </div>
+            <p style="font-size:0.76rem;color:var(--text-3);margin-top:12px;">
+              Calculated strictly as P₁ × P₂ × … × Pₙ assuming statistical independence. Multi-leg accumulators carry high variance and are estimates only.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ABOUT -->
+    <section id="about" class="content-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>About ALMAI PREDICTOR</h2>
+            <p class="section-sub">Completely static, transparent, and auditable football intelligence.</p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <article class="card">
+            <h3>Public-Domain OpenFootball Data</h3>
+            <p style="color:var(--text-2);font-size:0.86rem;">
+              Ingests verified match schedules and historical results from
+              <a href="https://github.com/openfootball/football.json" target="_blank" rel="noopener noreferrer">OpenFootball (football.json)</a>
+              under the <strong>CC0 1.0 Universal Public Domain Dedication</strong> — 100% free, non-commercial, and without scraping.
+            </p>
+          </article>
+          <article class="card">
+            <h3>GitHub Actions → Cloudflare Pages</h3>
+            <p style="color:var(--text-2);font-size:0.86rem;">
+              Scheduled workflows normalize team names, convert kickoffs to UTC, detect duplicates,
+              preserve completed results permanently, run transparent Poisson backtests, and validate every JSON file before publishing.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Zero Score Fabrication</h3>
+            <p style="color:var(--text-2);font-size:0.86rem;">
+              We never invent scores, never convert missing scores into <code>0-0</code>, and never assume a match is <code>LIVE</code>
+              simply because kickoff passed. Unavailable live feeds are explicitly marked <code>DATA_UNAVAILABLE</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 & 9. DOWNLOAD ANDROID & IOS APPS -->
+    <section id="download-android" class="content-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Download ALMAI PREDICTOR Mobile Apps</h2>
+            <p class="section-sub">The Flutter app consumes the exact same static <code>/data/*.json</code> feeds with hash caching.</p>
+          </div>
+          <button id="copyFeedUrlBtn" class="btn btn-sm btn-outline-green" type="button">🔗 Copy Static Feed URL</button>
+        </div>
+        <div class="downloads-grid">
+          <article class="card-glass">
+            <span class="badge badge-green">ANDROID APP</span>
+            <h3 style="margin:10px 0 6px;">Download for Android</h3>
+            <p style="color:var(--text-2);font-size:0.86rem;">
+              Native Flutter Android application with offline caching, EAT/UTC timezone alignment, and Jackpot Accumulator analysis.
+            </p>
+            <ul class="feature-list">
+              <li>Reads <code>/data/metadata.json</code> first to skip unchanged downloads</li>
+              <li>Zero API keys or secrets bundled in the mobile app</li>
+              <li>Configurable Cloudflare Pages base URL in Admin Console</li>
+            </ul>
+            <a href="#home" class="btn btn-green" onclick="window.almaiToast('Connect your Android APK release link here once built with flutter build apk.');return false;">
+              Download Android APK (v1.0.0)
+            </a>
+          </article>
+
+          <article id="download-ios" class="card-glass">
+            <span class="badge badge-gold">IOS APP</span>
+            <h3 style="margin:10px 0 6px;">Download for iOS</h3>
+            <p style="color:var(--text-2);font-size:0.86rem;">
+              Unified Flutter iOS build reading the exact same verified Cloudflare Pages static JSON files for iPhone and iPad.
+            </p>
+            <ul class="feature-list">
+              <li>Instant local caching and manual pull-to-refresh</li>
+              <li>Transparent 100%-sum 1X2 statistical estimates</li>
+              <li>Permanent historical results archive access</li>
+            </ul>
+            <a href="#home" class="btn btn-gold" onclick="window.almaiToast('Connect your TestFlight / iOS IPA link here once published.');return false;">
+              Get iOS Release (TestFlight / IPA)
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ALMAI PREDICTOR</strong> — Static Football Intelligence on Cloudflare Pages</div>
+      <div class="footer-links">
+        <a href="/data/metadata.json" target="_blank" rel="noopener">metadata.json</a>
+        <a href="/data/competitions.json" target="_blank" rel="noopener">competitions.json</a>
+        <a href="/data/fixtures.json" target="_blank" rel="noopener">fixtures.json</a>
+        <a href="/data/live.json" target="_blank" rel="noopener">live.json</a>
+        <a href="/data/results.json" target="_blank" rel="noopener">results.json</a>
+        <a href="/data/predictions.json" target="_blank" rel="noopener">predictions.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Match Detail Inspector Modal -->
+  <div id="matchModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span id="modalComp" class="badge badge-gold">COMPETITION</span>
+          <h3 id="modalTitle" style="margin:6px 0 0;font-size:1.15rem;">Match Details</h3>
+        </div>
+        <button id="modalCloseBtn" class="modal-close" aria-label="Close modal" type="button">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Floating Jackpot Pill -->
+  <button id="floatingJackpot" class="floating-jackpot" hidden type="button">
+    <span>🎰 Jackpot Slip</span>
+    <span id="floatingJackpotCount" class="badge badge-gold">0</span>
+    <span id="floatingJackpotProb" class="text-green">0%</span>
+  </button>
+
+  <!-- Interactive Toast Notification -->
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DATA_URLS = {
+        metadata: '/data/metadata.json',
+        competitions: '/data/competitions.json',
+        fixtures: '/data/fixtures.json',
+        live: '/data/live.json',
+        results: '/data/results.json',
+        predictions: '/data/predictions.json'
+      };
+
+      const state = {
+        activeTab: 'predictions',
+        timezone: 'EAT',
+        metadata: null,
+        competitions: [],
+        fixtures: [],
+        live: null,
+        results: [],
+        predictionsDoc: null,
+        predictions: [],
+        jackpotLegs: [],
+        filters: {
+          query: '',
+          competition: 'ALL',
+          date: '',
+          status: 'ALL',
+          sort: 'kickoff'
+        }
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const el = {
+        mobileNavToggle: $('mobileNavToggle'),
+        mainNav: $('mainNav'),
+        freshnessDot: $('freshnessDot'),
+        freshnessText: $('freshnessText'),
+        datasetVersion: $('datasetVersion'),
+        refreshBtn: $('refreshBtn'),
+        retryBtn: $('retryBtn'),
+        loadingBanner: $('loadingBanner'),
+        errorBanner: $('errorBanner'),
+        errorMessage: $('errorMessage'),
+        syncBadge: $('syncBadge'),
+        kpiCompetitions: $('kpiCompetitions'),
+        kpiUpcoming: $('kpiUpcoming'),
+        kpiResults: $('kpiResults'),
+        kpiPredictions: $('kpiPredictions'),
+        metaSourceName: $('metaSourceName'),
+        metaSourceLicense: $('metaSourceLicense'),
+        metaLastUpdated: $('metaLastUpdated'),
+        metaLiveStatus: $('metaLiveStatus'),
+        tabCountPredictions: $('tabCountPredictions'),
+        tabCountToday: $('tabCountToday'),
+        tabCountUpcoming: $('tabCountUpcoming'),
+        tabCountResults: $('tabCountResults'),
+        tabCountJackpot: $('tabCountJackpot'),
+        searchInput: $('searchInput'),
+        competitionFilter: $('competitionFilter'),
+        dateFilter: $('dateFilter'),
+        statusFilter: $('statusFilter'),
+        sortFilter: $('sortFilter'),
+        clearFiltersBtn: $('clearFiltersBtn'),
+        leaguePills: $('leaguePills'),
+        liveNoticeCard: $('liveNoticeCard'),
+        liveStatusTitle: $('liveStatusTitle'),
+        liveStatusMessage: $('liveStatusMessage'),
+        liveStatusPill: $('liveStatusPill'),
+        backtestStrip: $('backtestStrip'),
+        predictionDisclaimer: $('predictionDisclaimer'),
+        btEvaluated: $('btEvaluated'),
+        btBrier: $('btBrier'),
+        btLogLoss: $('btLogLoss'),
+        activeViewTitle: $('activeViewTitle'),
+        activeViewSub: $('activeViewSub'),
+        activeCountBadge: $('activeCountBadge'),
+        mainCardsGrid: $('mainCardsGrid'),
+        jackpotWorkspace: $('jackpotWorkspace'),
+        jackpotLegCount: $('jackpotLegCount'),
+        jackpotLegsList: $('jackpotLegsList'),
+        jackpotCombinedProb: $('jackpotCombinedProb'),
+        jackpotFairOdds: $('jackpotFairOdds'),
+        simStakeInput: $('simStakeInput'),
+        simFairReturn: $('simFairReturn'),
+        copySlipBtn: $('copySlipBtn'),
+        clearJackpotBtn: $('clearJackpotBtn'),
+        copyFeedUrlBtn: $('copyFeedUrlBtn'),
+        floatingJackpot: $('floatingJackpot'),
+        floatingJackpotCount: $('floatingJackpotCount'),
+        floatingJackpotProb: $('floatingJackpotProb'),
+        matchModal: $('matchModal'),
+        modalComp: $('modalComp'),
+        modalTitle: $('modalTitle'),
+        modalBody: $('modalBody'),
+        modalCloseBtn: $('modalCloseBtn'),
+        toast: $('toast')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.toast.hidden = true; }, 2800);
+      }
+      window.almaiToast = showToast;
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function formatKickoff(isoStr, timeKnown) {
+        if (!isoStr) return 'TBD';
+        const dt = new Date(isoStr);
+        if (Number.isNaN(dt.getTime())) return isoStr;
+
+        if (state.timezone === 'UTC') {
+          return timeKnown === false
+            ? isoStr.slice(0, 10) + ' (Time TBD)'
+            : isoStr.slice(0, 10) + ' ' + isoStr.slice(11, 16) + ' UTC';
+        }
+        if (state.timezone === 'EAT') {
+          const eat = new Date(dt.getTime() + 3 * 3600 * 1000);
+          const iso = eat.toISOString();
+          return timeKnown === false
+            ? iso.slice(0, 10) + ' (Time TBD)'
+            : iso.slice(0, 10) + ' ' + iso.slice(11, 16) + ' EAT';
+        }
+        return dt.toLocaleString(undefined, {
+          month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit'
+        });
+      }
+
+      function statusBadgeClass(status) {
+        if (['LIVE', 'HALF_TIME', 'SECOND_HALF', 'EXTRA_TIME', 'PENALTIES', 'FINISHED'].includes(status)) return 'badge-green';
+        if (status === 'UPCOMING') return 'badge-gold';
+        if (['POSTPONED', 'CANCELLED', 'ABANDONED', 'SUSPENDED'].includes(status)) return 'badge-danger';
+        return 'badge-muted';
+      }
+
+      function filterItems(items) {
+        const q = state.filters.query.trim().toLowerCase();
+        const comp = state.filters.competition;
+        const date = state.filters.date.trim();
+        const status = state.filters.status;
+
+        const filtered = (items || []).filter((item) => {
+          if (comp !== 'ALL' && item.competitionName !== comp && item.competitionId !== comp) return false;
+          if (date) {
+            const itemDate = item.dateUtc || (item.kickoffUtc || '').slice(0, 10);
+            if (itemDate !== date) return false;
+          }
+          if (status !== 'ALL' && item.status && item.status !== status) return false;
+          if (q) {
+            const h = (item.homeTeam && item.homeTeam.name) || item.homeTeamName || '';
+            const a = (item.awayTeam && item.awayTeam.name) || item.awayTeamName || '';
+            const hay = (h + ' ' + a + ' ' + (item.competitionName || '') + ' ' + (item.round || '')).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const sortBy = state.filters.sort;
+        return filtered.sort((a, b) => {
+          if (sortBy === 'confidence') {
+            const pa = (a.recommendedEstimate && a.recommendedEstimate.estimatedProbability) || 0;
+            const pb = (b.recommendedEstimate && b.recommendedEstimate.estimatedProbability) || 0;
+            return pb - pa;
+          }
+          if (sortBy === 'goals') {
+            const ga = a.expectedGoals ? (a.expectedGoals.home + a.expectedGoals.away) : (a.totalGoals || 0);
+            const gb = b.expectedGoals ? (b.expectedGoals.home + b.expectedGoals.away) : (b.totalGoals || 0);
+            return gb - ga;
+          }
+          return String(a.kickoffUtc || '').localeCompare(String(b.kickoffUtc || ''));
+        });
+      }
+
+      function computeJackpot(legs) {
+        if (!legs.length) return { combinedPercent: 0, fairOdds: null };
+        let prod = 1;
+        for (const leg of legs) {
+          prod *= Math.max(0, Math.min(1, (Number(leg.probabilityPercent) || 0) / 100));
+        }
+        return {
+          combinedPercent: Math.round(prod * 10000) / 100,
+          fairOdds: prod > 0 ? Math.round((1 / prod) * 100) / 100 : null
+        };
+      }
+
+      async function fetchJson(url, bust) {
+        const target = bust ? url + '?t=' + Date.now() : url;
+        const res = await fetch(target, { headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error('HTTP ' + res.status + ' on ' + url);
+        return res.json();
+      }
+
+      async function loadAllData(bust) {
+        el.loadingBanner.hidden = false;
+        el.errorBanner.hidden = true;
+        el.refreshBtn.disabled = true;
+
+        try {
+          const [metadata, competitions, fixtures, live, results, predictionsDoc] = await Promise.all([
+            fetchJson(DATA_URLS.metadata, bust),
+            fetchJson(DATA_URLS.competitions, bust),
+            fetchJson(DATA_URLS.fixtures, bust),
+            fetchJson(DATA_URLS.live, bust),
+            fetchJson(DATA_URLS.results, bust),
+            fetchJson(DATA_URLS.predictions, bust)
+          ]);
+
+          state.metadata = metadata;
+          state.competitions = Array.isArray(competitions.competitions) ? competitions.competitions : [];
+          state.fixtures = Array.isArray(fixtures.fixtures) ? fixtures.fixtures : [];
+          state.live = live;
+          state.results = Array.isArray(results.results) ? results.results : [];
+          state.predictionsDoc = predictionsDoc;
+          state.predictions = Array.isArray(predictionsDoc.predictions) ? predictionsDoc.predictions : [];
+
+          buildCompetitionControls();
+          renderMetadata();
+          renderWorkspace();
+          if (bust) showToast('Static football datasets refreshed.');
+        } catch (err) {
+          el.errorBanner.hidden = false;
+          el.errorMessage.textContent = 'Could not load static JSON datasets: ' + err.message;
+          el.freshnessDot.className = 'pulse-dot error';
+          el.freshnessText.textContent = 'Error loading /data/*.json';
+        } finally {
+          el.loadingBanner.hidden = true;
+          el.refreshBtn.disabled = false;
+        }
+      }
+
+      function buildCompetitionControls() {
+        const names = Array.from(new Set([
+          ...state.competitions.map((c) => c.name),
+          ...state.fixtures.map((f) => f.competitionName),
+          ...state.results.map((r) => r.competitionName)
+        ].filter(Boolean))).sort();
+
+        el.competitionFilter.innerHTML = '<option value="ALL">All Competitions</option>' +
+          names.map((n) => '<option value="' + esc(n) + '">' + esc(n) + '</option>').join('');
+        el.competitionFilter.value = names.includes(state.filters.competition) ? state.filters.competition : 'ALL';
+
+        const pillList = ['ALL', ...names];
+        el.leaguePills.innerHTML = pillList.map((n) => {
+          const active = state.filters.competition === n ? ' active' : '';
+          const label = n === 'ALL' ? 'All Leagues' : n;
+          return '<button class="league-pill' + active + '" data-league="' + esc(n) + '" type="button">' + esc(label) + '</button>';
+        }).join('');
+
+        el.leaguePills.querySelectorAll('[data-league]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.filters.competition = btn.getAttribute('data-league');
+            el.competitionFilter.value = state.filters.competition;
+            buildCompetitionControls();
+            renderWorkspace();
+          });
+        });
+      }
+
+      function renderMetadata() {
+        const m = state.metadata || {};
+        const lastUpd = m.lastSuccessfulUpdateUtc;
+        const fresh = Boolean(lastUpd) && m.dataFreshness && !m.dataFreshness.isStale;
+
+        el.freshnessDot.className = 'pulse-dot ' + (fresh ? 'fresh' : '');
+        el.freshnessText.textContent = lastUpd
+          ? 'Last verified sync: ' + formatKickoff(lastUpd, true) + ' • ' + (m.sourceName || 'OpenFootball')
+          : 'Awaiting first GitHub Actions sync (no fabricated demo matches)';
+        el.datasetVersion.textContent = m.version || 'v1.0.0';
+
+        el.syncBadge.textContent = (m.lastSyncStatus && m.lastSyncStatus.status) || 'INITIALIZED';
+        el.kpiCompetitions.textContent = String(state.competitions.length);
+        el.kpiUpcoming.textContent = String(state.fixtures.filter((f) => f.status === 'UPCOMING').length);
+        el.kpiResults.textContent = String(state.results.length);
+        el.kpiPredictions.textContent = String(state.predictions.length);
+
+        el.metaSourceName.textContent = m.sourceName || 'OpenFootball (football.json)';
+        el.metaSourceLicense.textContent = m.sourceLicense || 'CC0 1.0 Public Domain';
+        el.metaLastUpdated.textContent = lastUpd ? formatKickoff(lastUpd, true) : 'Pending first workflow run';
+
+        const live = state.live || {};
+        const liveAvail = Boolean(live.liveCoverageAvailable);
+        el.metaLiveStatus.textContent = liveAvail ? 'Live Scores Active' : 'Unavailable (Schedule & Results Only)';
+        el.liveStatusTitle.textContent = liveAvail ? 'Live Scores Active' : 'Live-Data Service Currently Unavailable';
+        el.liveStatusMessage.textContent = live.notice || 'No verified free real-time live feed is active. Fixtures and historical results remain available.';
+        el.liveStatusPill.textContent = live.status || 'DATA_UNAVAILABLE';
+        el.liveStatusPill.className = 'badge ' + (liveAvail ? 'badge-green' : 'badge-muted');
+
+        if (state.predictionsDoc) {
+          el.predictionDisclaimer.textContent = state.predictionsDoc.disclaimer || el.predictionDisclaimer.textContent;
+          const bt = state.predictionsDoc.backtest || {};
+          el.btEvaluated.textContent = bt.evaluatedMatches != null ? String(bt.evaluatedMatches) : '0';
+          el.btBrier.textContent = bt.brierScore != null ? String(bt.brierScore) : '—';
+          el.btLogLoss.textContent = bt.logLoss != null ? String(bt.logLoss) : '—';
+        }
+      }
+
+      function renderMatchCard(match) {
+        const hasScore = match.score && typeof match.score.home === 'number' && typeof match.score.away === 'number';
+        const centerText = hasScore
+          ? match.score.home + ' - ' + match.score.away
+          : (match.timeKnown === false ? 'TBD' : (match.kickoffUtc ? formatKickoff(match.kickoffUtc, true).split(' ').slice(1).join(' ') : 'TBD'));
+
+        const noteHtml = match.dataAvailabilityNote
+          ? '<div style="font-size:0.75rem;color:var(--gold);">' + esc(match.dataAvailabilityNote) + '</div>'
+          : '';
+
+        const resultChips = match.status === 'FINISHED' && hasScore
+          ? '<div class="extras-row">' +
+              '<span class="chip">Outcome: ' + esc(match.outcome || 'FT') + '</span>' +
+              '<span class="chip">Goals: ' + esc(match.totalGoals) + '</span>' +
+              (match.btts ? '<span class="chip text-green">BTTS Yes</span>' : '<span class="chip">BTTS No</span>') +
+            '</div>'
+          : '';
+
+        return (
+          '<article class="match-card">' +
+            '<div class="card-top">' +
+              '<span>' + esc(match.competitionName) + ' • ' + esc(match.round || '') + '</span>' +
+              '<span class="badge ' + statusBadgeClass(match.status) + '">' + esc(match.status) + '</span>' +
+            '</div>' +
+            '<div class="teams-row">' +
+              '<div class="team-name">' + esc(match.homeTeam && match.homeTeam.name) +
+                '<br><span class="team-code">' + esc(match.homeTeam && match.homeTeam.code) + '</span></div>' +
+              '<div class="center-pill">' + esc(centerText) + '</div>' +
+              '<div class="team-name away">' + esc(match.awayTeam && match.awayTeam.name) +
+                '<br><span class="team-code">' + esc(match.awayTeam && match.awayTeam.code) + '</span></div>' +
+            '</div>' +
+            resultChips +
+            noteHtml +
+            '<div class="card-foot">' +
+              '<span>' + esc(formatKickoff(match.kickoffUtc, match.timeKnown)) + '</span>' +
+              '<button class="btn btn-sm btn-ghost" data-inspect-match="' + esc(match.id) + '" type="button">Inspect →</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderPredictionCard(pred) {
+        const p = pred.probabilities || { homeWin: 0, draw: 0, awayWin: 0 };
+        const xg = pred.expectedGoals || { home: 0, away: 0 };
+        const activeLeg = state.jackpotLegs.find((l) => l.fixtureId === pred.fixtureId);
+
+        const btnClass = (sel) => 'pick-btn' + (activeLeg && activeLeg.selection === sel ? ' selected' : '');
+
+        const ouChip = pred.overUnder25
+          ? '<span class="chip">Over 2.5: ' + pred.overUnder25.over25 + '%</span>'
+          : '<span class="chip">O/U 2.5: Insufficient history</span>';
+        const bttsChip = pred.btts
+          ? '<span class="chip">BTTS Yes: ' + pred.btts.yes + '%</span>'
+          : '<span class="chip">BTTS: Insufficient history</span>';
+
+        return (
+          '<article class="match-card">' +
+            '<div class="card-top">' +
+              '<span>' + esc(pred.competitionName) + '</span>' +
+              '<span class="badge badge-gold">STATISTICAL ESTIMATE</span>' +
+            '</div>' +
+            '<div class="teams-row">' +
+              '<div class="team-name">' + esc(pred.homeTeamName) + '</div>' +
+              '<div class="center-pill">xG ' + esc(xg.home) + ' : ' + esc(xg.away) + '</div>' +
+              '<div class="team-name away">' + esc(pred.awayTeamName) + '</div>' +
+            '</div>' +
+            '<div class="prob-bar">' +
+              '<div class="p-h" style="width:' + p.homeWin + '%"></div>' +
+              '<div class="p-d" style="width:' + p.draw + '%"></div>' +
+              '<div class="p-a" style="width:' + p.awayWin + '%"></div>' +
+            '</div>' +
+            '<div class="pick-row">' +
+              '<button class="' + btnClass('1') + '" data-pick-id="' + esc(pred.fixtureId) + '" data-pick-sel="1" data-pick-prob="' + p.homeWin + '" type="button"><span>HOME (1)</span><strong>' + p.homeWin + '%</strong></button>' +
+              '<button class="' + btnClass('X') + '" data-pick-id="' + esc(pred.fixtureId) + '" data-pick-sel="X" data-pick-prob="' + p.draw + '" type="button"><span>DRAW (X)</span><strong>' + p.draw + '%</strong></button>' +
+              '<button class="' + btnClass('2') + '" data-pick-id="' + esc(pred.fixtureId) + '" data-pick-sel="2" data-pick-prob="' + p.awayWin + '" type="button"><span>AWAY (2)</span><strong>' + p.awayWin + '%</strong></button>' +
+            '</div>' +
+            '<div class="extras-row">' + ouChip + bttsChip + '</div>' +
+            '<div class="card-foot">' +
+              '<span>' + esc(formatKickoff(pred.kickoffUtc, true)) + '</span>' +
+              '<button class="btn btn-sm btn-ghost" data-inspect-pred="' + esc(pred.fixtureId) + '" type="button">Details →</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderWorkspace() {
+        const todayIso = new Date().toISOString().slice(0, 10);
+        const fPredictions = filterItems(state.predictions);
+        const fFixtures = filterItems(state.fixtures);
+        const fToday = fFixtures.filter((f) => f.dateUtc === todayIso);
+        const fResults = filterItems(state.results);
+
+        el.tabCountPredictions.textContent = String(fPredictions.length);
+        el.tabCountToday.textContent = String(fToday.length);
+        el.tabCountUpcoming.textContent = String(fFixtures.length);
+        el.tabCountResults.textContent = String(fResults.length);
+        el.tabCountJackpot.textContent = String(state.jackpotLegs.length);
+
+        document.querySelectorAll('.w-tab').forEach((tab) => {
+          const isAct = tab.getAttribute('data-tab') === state.activeTab;
+          tab.classList.toggle('active', isAct);
+          tab.setAttribute('aria-selected', String(isAct));
+        });
+
+        el.liveNoticeCard.hidden = state.activeTab !== 'today';
+        el.backtestStrip.hidden = state.activeTab !== 'predictions';
+
+        const isJackpot = state.activeTab === 'jackpot';
+        el.mainCardsGrid.hidden = isJackpot;
+        el.jackpotWorkspace.hidden = !isJackpot;
+
+        if (state.activeTab === 'predictions') {
+          el.activeViewTitle.textContent = 'AI Statistical Predictions';
+          el.activeViewSub.textContent = 'Click 1, X, or 2 on any match card to add it to your Jackpot Accumulator slip.';
+          el.activeCountBadge.textContent = fPredictions.length + ' Estimates';
+          el.mainCardsGrid.innerHTML = fPredictions.length
+            ? fPredictions.slice(0, 48).map(renderPredictionCard).join('')
+            : '<div class="empty-state">No statistical estimates published yet. Trigger GitHub Actions <code>update-football-data.yml</code> to populate verified OpenFootball data.</div>';
+        } else if (state.activeTab === 'today') {
+          el.activeViewTitle.textContent = "Today's Matches (" + todayIso + ' UTC)';
+          el.activeViewSub.textContent = 'Verified fixtures scheduled for today. Live coverage status is reported transparently above.';
+          el.activeCountBadge.textContent = fToday.length + ' Today';
+          el.mainCardsGrid.innerHTML = fToday.length
+            ? fToday.slice(0, 48).map(renderMatchCard).join('')
+            : '<div class="empty-state">No verified fixtures scheduled for today (' + todayIso + ' UTC) matching your filters.</div>';
+        } else if (state.activeTab === 'upcoming') {
+          el.activeViewTitle.textContent = 'Upcoming Fixtures';
+          el.activeViewSub.textContent = 'Verified upcoming schedules from OpenFootball (CC0 1.0).';
+          el.activeCountBadge.textContent = fFixtures.length + ' Fixtures';
+          el.mainCardsGrid.innerHTML = fFixtures.length
+            ? fFixtures.slice(0, 48).map(renderMatchCard).join('')
+            : '<div class="empty-state">No upcoming fixtures match your filters yet.</div>';
+        } else if (state.activeTab === 'results') {
+          el.activeViewTitle.textContent = 'Verified Historical Results';
+          el.activeViewSub.textContent = 'Permanently preserved full-time match results.';
+          el.activeCountBadge.textContent = fResults.length + ' Results';
+          el.mainCardsGrid.innerHTML = fResults.length
+            ? fResults.slice(0, 48).map(renderMatchCard).join('')
+            : '<div class="empty-state">No historical results match your filters yet.</div>';
+        } else if (state.activeTab === 'jackpot') {
+          el.activeViewTitle.textContent = 'Jackpot Accumulator Analysis';
+          el.activeViewSub.textContent = 'Independent multi-match joint probability calculator.';
+          el.activeCountBadge.textContent = state.jackpotLegs.length + ' Legs';
+        }
+
+        renderJackpotPanel();
+        bindCardInteractions();
+      }
+
+      function renderJackpotPanel() {
+        const calc = computeJackpot(state.jackpotLegs);
+        el.jackpotLegCount.textContent = String(state.jackpotLegs.length);
+        el.jackpotCombinedProb.textContent = calc.combinedPercent.toFixed(2) + '%';
+        el.jackpotFairOdds.textContent = calc.fairOdds != null ? calc.fairOdds.toFixed(2) + 'x' : '—';
+
+        const stake = Number(el.simStakeInput.value) || 0;
+        el.simFairReturn.textContent = (calc.fairOdds && stake > 0)
+          ? 'KSh ' + Math.round(stake * calc.fairOdds).toLocaleString()
+          : '—';
+
+        el.floatingJackpot.hidden = state.jackpotLegs.length === 0 || state.activeTab === 'jackpot';
+        el.floatingJackpotCount.textContent = String(state.jackpotLegs.length);
+        el.floatingJackpotProb.textContent = calc.combinedPercent.toFixed(1) + '%';
+
+        if (!state.jackpotLegs.length) {
+          el.jackpotLegsList.innerHTML =
+            '<div class="empty-state">No matches selected yet. Switch to <strong>AI Predictions</strong> and tap <strong>1</strong>, <strong>X</strong>, or <strong>2</strong> on any match.</div>';
+          return;
+        }
+
+        el.jackpotLegsList.innerHTML = state.jackpotLegs.map((leg) => (
+          '<div class="leg-item">' +
+            '<div><strong>' + esc(leg.title) + '</strong><br>' +
+              '<span style="color:var(--text-2);font-size:0.78rem;">Selection: <strong class="text-gold">' +
+              esc(leg.selection) + '</strong> • Est. ' + esc(leg.probabilityPercent) + '%</span></div>' +
+            '<button class="btn btn-sm btn-ghost" data-remove-leg="' + esc(leg.fixtureId) + '" type="button">✕</button>' +
+          '</div>'
+        )).join('');
+
+        el.jackpotLegsList.querySelectorAll('[data-remove-leg]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-remove-leg');
+            state.jackpotLegs = state.jackpotLegs.filter((l) => l.fixtureId !== id);
+            renderWorkspace();
+          });
+        });
+      }
+
+      function toggleJackpotPick(fixtureId, selection, prob) {
+        const idx = state.jackpotLegs.findIndex((l) => l.fixtureId === fixtureId);
+        if (idx >= 0 && state.jackpotLegs[idx].selection === selection) {
+          state.jackpotLegs.splice(idx, 1);
+          showToast('Removed pick from Jackpot slip.');
+        } else {
+          const pred = state.predictions.find((p) => p.fixtureId === fixtureId);
+          const title = pred ? (pred.homeTeamName + ' vs ' + pred.awayTeamName) : fixtureId;
+          const leg = { fixtureId, title, selection, probabilityPercent: Number(prob) };
+          if (idx >= 0) state.jackpotLegs[idx] = leg;
+          else state.jackpotLegs.push(leg);
+          showToast('Added ' + title + ' (' + selection + ') to Jackpot slip.');
+        }
+        renderWorkspace();
+      }
+
+      function openInspectorModal(match, pred) {
+        const title = match
+          ? (match.homeTeam.name + ' vs ' + match.awayTeam.name)
+          : (pred.homeTeamName + ' vs ' + pred.awayTeamName);
+        el.modalComp.textContent = (match ? match.competitionName : pred.competitionName) || 'COMPETITION';
+        el.modalTitle.textContent = title;
+
+        let html = '';
+        if (match) {
+          const scoreStr = match.score && typeof match.score.home === 'number'
+            ? match.score.home + ' - ' + match.score.away
+            : 'No verified score yet';
+          html +=
+            '<div class="kpi-grid">' +
+              '<div class="kpi-box"><div class="kpi-label">STATUS</div><div style="font-weight:900;margin-top:4px;">' + esc(match.status) + '</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">SCORE</div><div style="font-weight:900;margin-top:4px;color:var(--gold);">' + esc(scoreStr) + '</div></div>' +
+            '</div>' +
+            '<div class="meta-list" style="margin-bottom:14px;">' +
+              '<div><strong>Kickoff:</strong> ' + esc(formatKickoff(match.kickoffUtc, match.timeKnown)) + '</div>' +
+              '<div><strong>Round:</strong> ' + esc(match.round || '—') + ' • <strong>Season:</strong> ' + esc(match.season || '—') + '</div>' +
+              '<div><strong>Source:</strong> ' + esc(match.sourceName || 'OpenFootball') + '</div>' +
+            '</div>';
+        }
+
+        if (pred) {
+          const pr = pred.probabilities;
+          const inp = pred.inputsSummary || {};
+          html +=
+            '<h4 style="margin:10px 0 8px;color:var(--green);">Statistical Poisson Breakdown (100% Calibrated)</h4>' +
+            '<div class="prob-bar" style="height:10px;margin-bottom:10px;">' +
+              '<div class="p-h" style="width:' + pr.homeWin + '%"></div>' +
+              '<div class="p-d" style="width:' + pr.draw + '%"></div>' +
+              '<div class="p-a" style="width:' + pr.awayWin + '%"></div>' +
+            '</div>' +
+            '<div class="meta-list">' +
+              '<div><strong>Home Win (1):</strong> ' + pr.homeWin + '% • <strong>Draw (X):</strong> ' + pr.draw + '% • <strong>Away Win (2):</strong> ' + pr.awayWin + '%</div>' +
+              '<div><strong>Expected Goals (xG):</strong> ' + pred.expectedGoals.home + ' vs ' + pred.expectedGoals.away + '</div>' +
+              '<div><strong>Historical Sample:</strong> Home ' + (inp.homeHistoricalMatches ?? 0) + ' matches • Away ' + (inp.awayHistoricalMatches ?? 0) + ' matches • H2H ' + (inp.headToHeadMatches ?? 0) + '</div>' +
+              '<div><strong>Over/Under 2.5:</strong> ' + (pred.overUnder25 ? ('Over ' + pred.overUnder25.over25 + '% / Under ' + pred.overUnder25.under25 + '%') : 'Insufficient historical data') + '</div>' +
+              '<div><strong>BTTS:</strong> ' + (pred.btts ? ('Yes ' + pred.btts.yes + '% / No ' + pred.btts.no + '%') : 'Insufficient historical data') + '</div>' +
+            '</div>' +
+            '<p style="font-size:0.76rem;color:var(--text-3);margin-top:12px;">' + esc(pred.disclaimer || '') + '</p>';
+        }
+
+        el.modalBody.innerHTML = html;
+        el.matchModal.hidden = false;
+      }
+
+      function bindCardInteractions() {
+        el.mainCardsGrid.querySelectorAll('[data-pick-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            toggleJackpotPick(
+              btn.getAttribute('data-pick-id'),
+              btn.getAttribute('data-pick-sel'),
+              btn.getAttribute('data-pick-prob')
+            );
+          });
+        });
+
+        el.mainCardsGrid.querySelectorAll('[data-inspect-pred]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-inspect-pred');
+            const pred = state.predictions.find((p) => p.fixtureId === id);
+            const match = state.fixtures.find((f) => f.id === id) || state.results.find((r) => r.id === id);
+            if (pred || match) openInspectorModal(match, pred);
+          });
+        });
+
+        el.mainCardsGrid.querySelectorAll('[data-inspect-match]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-inspect-match');
+            const match = state.fixtures.find((f) => f.id === id) || state.results.find((r) => r.id === id);
+            const pred = state.predictions.find((p) => p.fixtureId === id);
+            if (match || pred) openInspectorModal(match, pred);
+          });
+        });
+      }
+
+      function switchTab(tabName, scrollToWorkspace) {
+        state.activeTab = tabName;
+        renderWorkspace();
+        if (scrollToWorkspace) {
+          document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      // Wire all interactive controls
+      document.querySelectorAll('.w-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'), false));
+      });
+      document.querySelectorAll('[data-jump-tab]').forEach((node) => {
+        node.addEventListener('click', (e) => {
+          if (node.tagName === 'A') e.preventDefault();
+          el.mainNav.classList.remove('open');
+          switchTab(node.getAttribute('data-jump-tab'), true);
+        });
+      });
+
+      document.querySelectorAll('.tz-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.timezone = btn.getAttribute('data-tz');
+          document.querySelectorAll('.tz-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderMetadata();
+          renderWorkspace();
+          showToast('Timezone switched to ' + state.timezone);
+        });
+      });
+
+      el.mobileNavToggle.addEventListener('click', () => {
+        const open = el.mainNav.classList.toggle('open');
+        el.mobileNavToggle.setAttribute('aria-expanded', String(open));
+      });
+
+      el.searchInput.addEventListener('input', (e) => { state.filters.query = e.target.value; renderWorkspace(); });
+      el.competitionFilter.addEventListener('change', (e) => {
+        state.filters.competition = e.target.value;
+        buildCompetitionControls();
+        renderWorkspace();
+      });
+      el.dateFilter.addEventListener('change', (e) => { state.filters.date = e.target.value; renderWorkspace(); });
+      el.statusFilter.addEventListener('change', (e) => { state.filters.status = e.target.value; renderWorkspace(); });
+      el.sortFilter.addEventListener('change', (e) => { state.filters.sort = e.target.value; renderWorkspace(); });
+
+      el.clearFiltersBtn.addEventListener('click', () => {
+        state.filters = { query: '', competition: 'ALL', date: '', status: 'ALL', sort: 'kickoff' };
+        el.searchInput.value = '';
+        el.competitionFilter.value = 'ALL';
+        el.dateFilter.value = '';
+        el.statusFilter.value = 'ALL';
+        el.sortFilter.value = 'kickoff';
+        buildCompetitionControls();
+        renderWorkspace();
+        showToast('Filters reset.');
+      });
+
+      el.simStakeInput.addEventListener('input', renderJackpotPanel);
+      el.clearJackpotBtn.addEventListener('click', () => {
+        state.jackpotLegs = [];
+        renderWorkspace();
+        showToast('Jackpot slip cleared.');
+      });
+
+      el.copySlipBtn.addEventListener('click', () => {
+        if (!state.jackpotLegs.length) return showToast('Add at least one leg first.');
+        const calc = computeJackpot(state.jackpotLegs);
+        const text = 'ALMAI PREDICTOR Jackpot Estimate\n' +
+          state.jackpotLegs.map((l, i) => (i + 1) + '. ' + l.title + ' -> ' + l.selection + ' (' + l.probabilityPercent + '%)').join('\n') +
+          '\nCombined Estimate: ' + calc.combinedPercent.toFixed(2) + '% (Fair ' + (calc.fairOdds || 0) + 'x)';
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => showToast('Jackpot slip copied to clipboard!'));
+        } else {
+          showToast('Copy not supported in this browser.');
+        }
+      });
+
+      el.copyFeedUrlBtn.addEventListener('click', () => {
+        const origin = window.location.origin;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(origin).then(() => showToast('Copied static feed base URL: ' + origin));
+        } else {
+          showToast('Feed base URL: ' + origin);
+        }
+      });
+
+      el.floatingJackpot.addEventListener('click', () => switchTab('jackpot', true));
+      el.modalCloseBtn.addEventListener('click', () => { el.matchModal.hidden = true; });
+      el.matchModal.addEventListener('click', (e) => { if (e.target === el.matchModal) el.matchModal.hidden = true; });
+      el.refreshBtn.addEventListener('click', () => loadAllData(true));
+      el.retryBtn.addEventListener('click', () => loadAllData(true));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !el.matchModal.hidden) el.matchModal.hidden = true;
+        if (e.key === '/' && document.activeElement !== el.searchInput && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          el.searchInput.focus();
+        }
+      });
+
+      loadAllData(false);
+    })();
+  </script>
+</body>
+</html>

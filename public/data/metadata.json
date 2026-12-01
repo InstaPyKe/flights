@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0-initial",
+  "contentHash": "initial-uninitialized",
+  "generatedAtUtc": "2026-12-01T00:00:00Z",
+  "lastSuccessfulUpdateUtc": null,
+  "sourceName": "OpenFootball (football.json)",
+  "sourceUrl": "https://github.com/openfootball/football.json",
+  "sourceLicense": "CC0 1.0 Universal (Public Domain Dedication)",
+  "datasetCoverage": {
+    "competitionsCount": 0,
+    "competitions": [],
+    "seasons": ["2025-26", "2024-25"],
+    "upcomingFixtures": 0,
+    "historicalResults": 0,
+    "predictionsCount": 0
+  },
+  "dataFreshness": {
+    "status": "AWAITING_FIRST_SYNC",
+    "schedule": "Automated via GitHub Actions every 6 hours",
+    "isStale": true
+  },
+  "lastSyncStatus": {
+    "status": "INITIALIZED",
+    "message": "Awaiting first GitHub Actions run of update-football-data.yml to populate verified OpenFootball datasets.",
+    "errors": []
+  },
+  "liveData": {
+    "available": false,
+    "status": "DATA_UNAVAILABLE",
+    "reason": "OpenFootball (CC0 1.0) does not provide real-time live in-play feeds."
+  },
+  "files": {
+    "competitions": "/data/competitions.json",
+    "fixtures": "/data/fixtures.json",
+    "live": "/data/live.json",
+    "results": "/data/results.json",
+    "predictions": "/data/predictions.json",
+    "metadata": "/data/metadata.json"
+  }
+}

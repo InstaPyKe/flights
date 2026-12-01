@@ -1,0 +1,2 @@
+# Cloudflare Pages static fallback rules (keep /data/* direct)
+/data/* /data/:splat 200

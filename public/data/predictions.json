@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAtUtc": "2026-12-01T00:00:00Z",
+  "modelName": "ALMAI Poisson Historical Estimator",
+  "modelVersion": "1.0.0",
+  "disclaimer": "All probabilities are transparent statistical estimates derived solely from verified historical results. They are not guaranteed outcomes.",
+  "backtest": {
+    "evaluatedMatches": 0,
+    "brierScore": null,
+    "logLoss": null,
+    "note": "Backtest metrics will populate automatically after the first GitHub Actions synchronization of OpenFootball historical results."
+  },
+  "count": 0,
+  "predictions": []
+}

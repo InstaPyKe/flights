@@ -1,0 +1,99 @@
+name: Update Football Data (OpenFootball CC0)
+
+on:
+  schedule:
+    # Runs independently every 6 hours (UTC). Adjust cron schedule as needed.
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Optional reason for manual synchronization'
+        required: false
+        default: 'manual-refresh'
+
+# Prevent overlapping scheduled/manual runs from racing on public/data/*.json
+concurrency:
+  group: almai-football-data-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  collect-validate-publish:
+    name: Collect, Validate & Publish Static JSON
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run pipeline unit & schema invariant tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Collect, normalize, predict & validate OpenFootball datasets
+        id: collect
+        run: |
+          set -o pipefail
+          python scripts/collect_football_data.py | tee sync_summary.json
+
+      - name: Validate published public/data/*.json integrity
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.validator import validate_dataset_bundle
+
+          data_dir = Path("public/data")
+          docs = {name: json.loads((data_dir / f"{name}.json").read_text(encoding="utf-8")) for name in (
+              "competitions", "fixtures", "live", "results", "predictions", "metadata"
+          )}
+          errors = validate_dataset_bundle(
+              competitions_doc=docs["competitions"],
+              fixtures_doc=docs["fixtures"],
+              live_doc=docs["live"],
+              results_doc=docs["results"],
+              predictions_doc=docs["predictions"],
+              metadata_doc=docs["metadata"],
+          )
+          if errors:
+              raise SystemExit("Post-write validation failed: " + "; ".join(errors))
+          print("All 6 static JSON files passed strict schema & invariant validation.")
+          PY
+
+      - name: Check for actual data changes and commit
+        id: commit
+        run: |
+          git config user.name "almai-data-bot"
+          git config user.email "almai-data-bot@users.noreply.github.com"
+          git add public/data/*.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes in public/data/*.json — skipping commit."
+          else
+            HASH=$(python -c "import json; print(json.load(open('public/data/metadata.json'))['contentHash'])")
+            git commit -m "chore(data): sync OpenFootball static datasets (${HASH})"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Committed and pushed updated static JSON datasets (${HASH})."
+          fi
+
+      - name: Write workflow run summary
+        if: always()
+        run: |
+          echo "## ALMAI PREDICTOR — Static Football Data Sync" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f sync_summary.json ]; then
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"
+            cat sync_summary.json >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Sync failed before generating summary. Last known good dataset in \`public/data/\` was preserved." >> "$GITHUB_STEP_SUMMARY"
+          fi
