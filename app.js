@@ -2,19 +2,35 @@
 (function () {
   'use strict';
 
-  // Configure your direct Android APK and iOS App Store / TestFlight links here
+  // Direct APK installer files bundled in /downloads/ (Cloudflare Pages ready)
   const APP_LINKS = {
     android: {
-      tag: 'ANDROID APP • v1.0',
+      tag: 'ANDROID APK • v1.0 (19.7 MB)',
       title: 'Install ALMAI PREDICTOR for Android',
-      description: 'Download the official ALMAI PREDICTOR Android APK built in collaboration with Betika Gamblers.',
-      url: '/downloads/almai-predictor-android.apk'
+      description: 'Ready for direct installation on Android phones.',
+      buttonText: '⬇ Download & Install APK (19.7 MB)',
+      url: 'downloads/almai-predictor-android.apk',
+      filename: 'ALMAI-Predictor-v1.0.apk',
+      showAlt: true,
+      steps: [
+        '<strong>1.</strong> Tap <em>Download &amp; Install APK</em> below.',
+        '<strong>2.</strong> Open the downloaded <code>ALMAI-Predictor-v1.0.apk</code> file.',
+        '<strong>3.</strong> Allow installs from browser if prompted, then tap <em>Install</em>.'
+      ]
     },
     ios: {
-      tag: 'IOS APP • v1.0',
-      title: 'Install ALMAI PREDICTOR for iOS',
-      description: 'Install ALMAI PREDICTOR on iPhone and iPad via our official iOS release.',
-      url: 'https://testflight.apple.com/'
+      tag: 'IOS • IPHONE & IPAD',
+      title: 'Install ALMAI PREDICTOR on iOS',
+      description: 'Get the iOS release link or instant WhatsApp installation assistance for your iPhone or iPad.',
+      buttonText: '💬 Request iOS Invite on WhatsApp',
+      url: 'https://wa.me/447455909204?text=Hello%20ALMAI%20PREDICTOR%2C%20I%20would%20like%20the%20iOS%20install%20link.',
+      filename: null,
+      showAlt: false,
+      steps: [
+        '<strong>1.</strong> Tap the button below to message our support desk on WhatsApp (+44 7455 909204).',
+        '<strong>2.</strong> Receive your direct TestFlight / iOS installation invite.',
+        '<strong>3.</strong> Or tap Safari Share → <em>Add to Home Screen</em> for instant access.'
+      ]
     }
   };
 
@@ -24,7 +40,9 @@
   const modalPlatformTag = document.getElementById('modalPlatformTag');
   const installModalTitle = document.getElementById('installModalTitle');
   const installModalText = document.getElementById('installModalText');
+  const installSteps = document.getElementById('installSteps');
   const modalDownloadLink = document.getElementById('modalDownloadLink');
+  const modalAltLink = document.getElementById('modalAltLink');
   const closeModalBtn = document.getElementById('closeModalBtn');
   const modalDismissBtn = document.getElementById('modalDismissBtn');
   const toast = document.getElementById('toast');
@@ -69,14 +87,24 @@
     modalPlatformTag.textContent = info.tag;
     installModalTitle.textContent = info.title;
     installModalText.textContent = info.description;
+    if (installSteps) {
+      installSteps.innerHTML = (info.steps || []).map((s) => '<div>' + s + '</div>').join('');
+    }
+    modalDownloadLink.textContent = info.buttonText;
     modalDownloadLink.href = info.url;
-    if (platform === 'android') {
-      modalDownloadLink.setAttribute('download', '');
+    if (info.filename) {
+      modalDownloadLink.setAttribute('download', info.filename);
       modalDownloadLink.removeAttribute('target');
     } else {
       modalDownloadLink.removeAttribute('download');
       modalDownloadLink.setAttribute('target', '_blank');
       modalDownloadLink.setAttribute('rel', 'noopener noreferrer');
+    }
+    if (modalAltLink) {
+      modalAltLink.hidden = !info.showAlt;
+      if (info.showAlt) {
+        modalAltLink.setAttribute('download', 'ALMAI-Predictor-v1.0-32bit.apk');
+      }
     }
     installModal.hidden = false;
   }
