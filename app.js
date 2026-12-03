@@ -5,16 +5,16 @@
   // Direct APK installer files bundled in /downloads/ (Cloudflare Pages ready)
   const APP_LINKS = {
     android: {
-      tag: 'ANDROID APK • v1.0 (19.7 MB)',
+      tag: 'ANDROID APK • v1.1 (21.7 MB)',
       title: 'Install ALMAI PREDICTOR for Android',
       description: 'Ready for direct installation on Android phones.',
-      buttonText: '⬇ Download & Install APK (19.7 MB)',
+      buttonText: '⬇ Download & Install APK (21.7 MB)',
       url: 'downloads/almai-predictor-android.apk',
-      filename: 'ALMAI-Predictor-v1.0.apk',
+      filename: 'ALMAI-Predictor-v1.1.apk',
       showAlt: true,
       steps: [
         '<strong>1.</strong> Tap <em>Download &amp; Install APK</em> below.',
-        '<strong>2.</strong> Open the downloaded <code>ALMAI-Predictor-v1.0.apk</code> file.',
+        '<strong>2.</strong> Open the downloaded <code>ALMAI-Predictor-v1.1.apk</code> file.',
         '<strong>3.</strong> Allow installs from browser if prompted, then tap <em>Install</em>.'
       ]
     },
@@ -103,7 +103,7 @@
     if (modalAltLink) {
       modalAltLink.hidden = !info.showAlt;
       if (info.showAlt) {
-        modalAltLink.setAttribute('download', 'ALMAI-Predictor-v1.0-32bit.apk');
+        modalAltLink.setAttribute('download', 'ALMAI-Predictor-v1.1-32bit.apk');
       }
     }
     installModal.hidden = false;
