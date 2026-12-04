@@ -1,5 +1,5 @@
-/* ALMAI PREDICTOR — Minimalist, Bold Landing Page
-   Palette: Midnight Navy, Electric Green, White & Metallic Gold */
+/* ALMAI PREDICTOR — Dynamic 3D Animated Landing Page
+   Palette: Midnight Navy, Electric Green, Cyan, White & Metallic Gold */
 :root {
   --navy: #050b1d;
   --navy-surface: #0b1633;
@@ -7,6 +7,7 @@
   --border: rgba(255, 255, 255, 0.10);
   --border-gold: rgba(244, 197, 66, 0.45);
   --green: #35f000;
+  --cyan: #00e5ff;
   --gold: #f4c542;
   --white: #f5f7fc;
   --muted: #9eb0c9;
@@ -31,13 +32,38 @@ body {
   position: relative;
 }
 
-/* Soft Ambient Orbs */
+/* Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 300;
+  background: linear-gradient(90deg, var(--green), var(--cyan), var(--gold));
+  box-shadow: 0 0 12px rgba(53, 240, 0, 0.65);
+  transition: width 0.08s linear;
+}
+
+/* Dynamic Background Particles Canvas */
+.bg-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+  opacity: 0.55;
+}
+
+/* Animated Ambient Orbs */
 .bg-orb {
   position: fixed;
   border-radius: 50%;
-  filter: blur(120px);
+  filter: blur(115px);
   pointer-events: none;
   z-index: -1;
+  will-change: transform;
 }
 
 .orb-green {
@@ -45,7 +71,8 @@ body {
   height: 520px;
   top: -180px;
   right: -120px;
-  background: rgba(53, 240, 0, 0.14);
+  background: rgba(53, 240, 0, 0.15);
+  animation: orbDriftA 16s ease-in-out infinite alternate;
 }
 
 .orb-gold {
@@ -53,7 +80,35 @@ body {
   height: 460px;
   bottom: -140px;
   left: -120px;
-  background: rgba(244, 197, 66, 0.13);
+  background: rgba(244, 197, 66, 0.14);
+  animation: orbDriftB 19s ease-in-out infinite alternate;
+}
+
+.orb-cyan {
+  width: 380px;
+  height: 380px;
+  top: 42%;
+  left: 52%;
+  background: rgba(0, 229, 255, 0.10);
+  animation: orbDriftC 22s ease-in-out infinite alternate;
+}
+
+@keyframes orbDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-70px, 55px, 0) scale(1.12); }
+  100% { transform: translate3d(35px, 95px, 0) scale(0.95); }
+}
+
+@keyframes orbDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(85px, -50px, 0) scale(1.14); }
+  100% { transform: translate3d(20px, -95px, 0) scale(0.96); }
+}
+
+@keyframes orbDriftC {
+  0% { transform: translate3d(-50%, -50%, 0) scale(0.9); }
+  50% { transform: translate3d(-32%, -68%, 0) scale(1.15); }
+  100% { transform: translate3d(-65%, -35%, 0) scale(1.0); }
 }
 
 .container {
@@ -97,7 +152,13 @@ body {
   display: grid;
   place-items: center;
   font-size: 19px;
-  box-shadow: 0 0 22px rgba(244, 197, 66, 0.2);
+  box-shadow: 0 0 22px rgba(244, 197, 66, 0.22);
+  animation: brandFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes brandFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(6deg); }
 }
 
 .brand-name {
@@ -125,13 +186,14 @@ body {
   font-size: 0.92rem;
   padding: 8px 14px;
   border-radius: 10px;
-  transition: color 0.18s ease, background 0.18s ease;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
 .nav-link:hover,
 .nav-link.active {
   color: var(--white);
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
 }
 
 .menu-toggle {
@@ -152,33 +214,40 @@ body {
   background: var(--white);
 }
 
-/* Hero Section — Magnificent Large Font Welcome */
+/* Hero Section — Dynamic 3D Rotating Welcome Stage */
 .hero {
   min-height: calc(90vh - 74px);
   display: flex;
   align-items: center;
-  padding: 72px 0 64px;
+  padding: 68px 0 64px;
   text-align: center;
 }
 
 .hero-content {
-  max-width: 860px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
-.collab-pill {
+.hero-live-badge {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 20px;
+  padding: 8px 18px;
   border-radius: 999px;
-  background: rgba(244, 197, 66, 0.12);
-  border: 1px solid var(--border-gold);
-  color: var(--gold);
-  font-size: 0.82rem;
+  background: rgba(16, 32, 68, 0.85);
+  border: 1px solid rgba(53, 240, 0, 0.35);
+  color: #bbf7d0;
+  font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
+  box-shadow: 0 0 24px rgba(53, 240, 0, 0.14);
+  animation: badgePulse 3.4s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(53, 240, 0, 0.15); }
+  50% { box-shadow: 0 0 32px rgba(0, 229, 255, 0.32); }
 }
 
 .pill-dot {
@@ -187,21 +256,121 @@ body {
   border-radius: 50%;
   background: var(--green);
   box-shadow: 0 0 12px var(--green);
+  animation: dotBlink 1.4s ease-in-out infinite;
+}
+
+@keyframes dotBlink {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
+}
+
+/* 3D Perspective Stage for WELCOME TO ALMAI PREDICTOR */
+.hero-3d-stage {
+  position: relative;
+  perspective: 1100px;
+  perspective-origin: 50% 50%;
+  padding: 26px 12px 24px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-3d-orbit-ring {
+  position: absolute;
+  width: min(560px, 88vw);
+  height: min(210px, 40vw);
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 229, 255, 0.28);
+  box-shadow:
+    0 0 42px rgba(53, 240, 0, 0.16),
+    inset 0 0 32px rgba(244, 197, 66, 0.12);
+  pointer-events: none;
+  animation: orbitRingSpin 10s linear infinite;
+}
+
+@keyframes orbitRingSpin {
+  0%   { transform: rotateX(72deg) rotateY(0deg) rotateZ(0deg); }
+  50%  { transform: rotateX(62deg) rotateY(180deg) rotateZ(180deg); }
+  100% { transform: rotateX(72deg) rotateY(360deg) rotateZ(360deg); }
 }
 
 .hero-title {
-  margin: 0 0 22px;
-  font-size: clamp(2.8rem, 7.6vw, 5.6rem);
+  margin: 0;
+  font-size: clamp(2.65rem, 7.6vw, 5.5rem);
   font-weight: 900;
-  line-height: 1.03;
+  line-height: 1.04;
   letter-spacing: -0.02em;
 }
 
+.hero-3d-rotate {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: welcomeRotate3D 9.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.hero-line-top {
+  display: block;
+  transform: translateZ(24px);
+  text-shadow:
+    0 3px 0 rgba(14, 30, 68, 0.95),
+    0 6px 0 rgba(8, 18, 42, 0.85),
+    0 14px 32px rgba(0, 229, 255, 0.26);
+}
+
+.hero-line-brand {
+  display: block;
+  transform: translateZ(46px);
+  filter: drop-shadow(0 12px 28px rgba(53, 240, 0, 0.28));
+}
+
+/* Continuous 3D multi-axis rotation (X, Y, and Z axes) */
+@keyframes welcomeRotate3D {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(0px);
+  }
+  16% {
+    transform: rotateX(18deg) rotateY(28deg) rotateZ(3deg) translateZ(20px);
+  }
+  33% {
+    transform: rotateX(-16deg) rotateY(180deg) rotateZ(-4deg) translateZ(14px);
+  }
+  50% {
+    transform: rotateX(-20deg) rotateY(360deg) rotateZ(4deg) translateZ(26px);
+  }
+  68% {
+    transform: rotateX(20deg) rotateY(332deg) rotateZ(-3deg) translateZ(16px);
+  }
+  84% {
+    transform: rotateX(-14deg) rotateY(386deg) rotateZ(2deg) translateZ(18px);
+  }
+  100% {
+    transform: rotateX(0deg) rotateY(360deg) rotateZ(0deg) translateZ(0px);
+  }
+}
+
 .gradient-text {
-  background: linear-gradient(95deg, var(--green) 0%, #c8ff4d 45%, var(--gold) 100%);
+  background: linear-gradient(
+    95deg,
+    var(--green) 0%,
+    #c8ff4d 28%,
+    var(--gold) 52%,
+    var(--cyan) 78%,
+    var(--green) 100%
+  );
+  background-size: 240% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: gradientFlow 5s linear infinite;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 240% center; }
 }
 
 .hero-subtitle {
@@ -215,7 +384,7 @@ body {
   color: var(--white);
 }
 
-/* App Install Buttons */
+/* App Install Buttons with Dynamic Shimmer */
 .hero-actions {
   display: flex;
   justify-content: center;
@@ -224,6 +393,8 @@ body {
 }
 
 .install-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -233,18 +404,41 @@ body {
   border: 1.5px solid transparent;
   cursor: pointer;
   text-align: left;
-  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.18s ease;
+  transition: transform 0.22s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+.shimmer-cta::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 65%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: ctaShimmer 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ctaShimmer {
+  0%, 58% { left: -130%; }
+  100% { left: 165%; }
 }
 
 .install-btn:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.05);
+  transform: translateY(-4px) scale(1.02);
+  filter: brightness(1.06);
 }
 
 .btn-android {
-  background: var(--green);
+  background: linear-gradient(135deg, #35f000, #23d65f);
   color: #041008;
-  box-shadow: 0 12px 32px rgba(53, 240, 0, 0.28);
+  box-shadow: 0 12px 34px rgba(53, 240, 0, 0.30);
 }
 
 .btn-ios {
@@ -270,7 +464,7 @@ body {
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.1em;
-  opacity: 0.8;
+  opacity: 0.82;
 }
 
 .btn-copy strong {
@@ -319,21 +513,38 @@ body {
 }
 
 .pillar-card {
-  background: linear-gradient(160deg, rgba(16, 30, 64, 0.9), rgba(9, 18, 40, 0.92));
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(16, 30, 64, 0.92), rgba(9, 18, 40, 0.94));
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 28px 22px;
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  padding: 30px 22px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
 }
 
 .pillar-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
   border-color: var(--border-gold);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 24px rgba(244, 197, 66, 0.12);
 }
 
 .pillar-icon {
-  font-size: 2rem;
-  margin-bottom: 12px;
+  font-size: 2.2rem;
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.float-icon {
+  animation: iconBob 3.6s ease-in-out infinite;
+}
+
+.float-delay-1 { animation-delay: 0.7s; }
+.float-delay-2 { animation-delay: 1.4s; }
+
+@keyframes iconBob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.06); }
 }
 
 .pillar-card h3 {
@@ -348,16 +559,24 @@ body {
   font-size: 0.94rem;
 }
 
-/* Install Banner */
+/* Install Banner with Subtle Ambient Pulse */
 .install-banner {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(150deg, rgba(17, 33, 70, 0.95), rgba(8, 17, 39, 0.96));
   border: 1.5px solid var(--border-gold);
   border-radius: 26px;
   padding: 56px 28px;
   box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+  animation: bannerGlow 6s ease-in-out infinite alternate;
 }
 
-/* Contact Grid */
+@keyframes bannerGlow {
+  0% { box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45), 0 0 20px rgba(53, 240, 0, 0.08); }
+  100% { box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45), 0 0 38px rgba(244, 197, 66, 0.18); }
+}
+
+/* Contact Grid (No Copy Buttons) */
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -368,11 +587,18 @@ body {
   background: var(--navy-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 26px 20px;
+  padding: 28px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(53, 240, 0, 0.42);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
 }
 
 .contact-label {
@@ -406,12 +632,12 @@ body {
   margin-top: 4px;
 }
 
-.copy-btn {
+.contact-pill {
   margin-top: 4px;
   background: rgba(53, 240, 0, 0.12);
   border: 1px solid rgba(53, 240, 0, 0.45);
   color: var(--green);
-  padding: 7px 14px;
+  padding: 8px 16px;
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 800;
@@ -419,11 +645,22 @@ body {
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  transition: background 0.15s ease;
+  transition: transform 0.18s ease, background 0.18s ease;
 }
 
-.copy-btn:hover {
+.contact-pill:hover {
+  transform: translateY(-2px);
   background: rgba(53, 240, 0, 0.22);
+}
+
+.email-btn {
+  background: rgba(0, 229, 255, 0.14);
+  border-color: rgba(0, 229, 255, 0.45);
+  color: var(--cyan);
+}
+
+.email-btn:hover {
+  background: rgba(0, 229, 255, 0.26);
 }
 
 .wa-btn {
@@ -490,6 +727,12 @@ body {
   padding: 30px 26px;
   text-align: center;
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+  animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.92) translateY(14px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .modal-close {
@@ -594,16 +837,34 @@ body {
   display: none;
 }
 
-/* Smooth Scroll Reveal */
+/* Smooth Staggered Scroll Reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.reveal.delay-1 { transition-delay: 0.08s; }
+.reveal.delay-2 { transition-delay: 0.18s; }
+.reveal.delay-3 { transition-delay: 0.28s; }
 
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d-rotate,
+  .hero-3d-orbit-ring,
+  .bg-orb,
+  .float-icon,
+  .shimmer-cta::after,
+  .brand-mark,
+  .pill-dot,
+  .install-banner {
+    animation: none !important;
+  }
 }
 
 /* Mobile Responsive */
