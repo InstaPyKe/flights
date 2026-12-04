@@ -264,11 +264,9 @@ body {
   50% { transform: scale(1.35); opacity: 0.65; }
 }
 
-/* 3D Perspective Stage for WELCOME TO ALMAI PREDICTOR */
+/* Blinking / Flash Hide-and-Show Stage for WELCOME TO ALMAI PREDICTOR */
 .hero-3d-stage {
   position: relative;
-  perspective: 1100px;
-  perspective-origin: 50% 50%;
   padding: 26px 12px 24px;
   margin-bottom: 14px;
   display: flex;
@@ -286,13 +284,38 @@ body {
     0 0 42px rgba(53, 240, 0, 0.16),
     inset 0 0 32px rgba(244, 197, 66, 0.12);
   pointer-events: none;
-  animation: orbitRingSpin 10s linear infinite;
+  animation: orbitRingFlash 3.6s ease-in-out infinite;
 }
 
-@keyframes orbitRingSpin {
-  0%   { transform: rotateX(72deg) rotateY(0deg) rotateZ(0deg); }
-  50%  { transform: rotateX(62deg) rotateY(180deg) rotateZ(180deg); }
-  100% { transform: rotateX(72deg) rotateY(360deg) rotateZ(360deg); }
+@keyframes orbitRingFlash {
+  0%, 42% {
+    opacity: 0.72;
+    transform: rotateX(70deg) scale(1);
+    box-shadow:
+      0 0 38px rgba(53, 240, 0, 0.18),
+      inset 0 0 28px rgba(244, 197, 66, 0.12);
+  }
+  47%, 81% {
+    opacity: 1;
+    transform: rotateX(66deg) scale(1.06);
+    box-shadow:
+      0 0 64px rgba(53, 240, 0, 0.45),
+      inset 0 0 42px rgba(0, 229, 255, 0.3);
+  }
+  59%, 75% {
+    opacity: 0.16;
+    transform: rotateX(74deg) scale(0.94);
+    box-shadow:
+      0 0 14px rgba(53, 240, 0, 0.06),
+      inset 0 0 10px rgba(244, 197, 66, 0.04);
+  }
+  90%, 100% {
+    opacity: 0.72;
+    transform: rotateX(70deg) scale(1);
+    box-shadow:
+      0 0 38px rgba(53, 240, 0, 0.18),
+      inset 0 0 28px rgba(244, 197, 66, 0.12);
+  }
 }
 
 .hero-title {
@@ -303,52 +326,64 @@ body {
   letter-spacing: -0.02em;
 }
 
+.hero-flash-blink,
 .hero-3d-rotate {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  transform-style: preserve-3d;
-  will-change: transform;
-  animation: welcomeRotate3D 9.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: opacity, transform, filter;
+  animation: welcomeBlinkFlash 3.6s ease-in-out infinite;
 }
 
 .hero-line-top {
   display: block;
-  transform: translateZ(24px);
   text-shadow:
     0 3px 0 rgba(14, 30, 68, 0.95),
     0 6px 0 rgba(8, 18, 42, 0.85),
-    0 14px 32px rgba(0, 229, 255, 0.26);
+    0 14px 32px rgba(0, 229, 255, 0.28);
 }
 
 .hero-line-brand {
   display: block;
-  transform: translateZ(46px);
-  filter: drop-shadow(0 12px 28px rgba(53, 240, 0, 0.28));
+  filter: drop-shadow(0 12px 28px rgba(53, 240, 0, 0.32));
 }
 
-/* Continuous 3D multi-axis rotation (X, Y, and Z axes) */
-@keyframes welcomeRotate3D {
-  0% {
-    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(0px);
+/* Blinking / flash hide-and-show animation at repeating intervals */
+@keyframes welcomeBlinkFlash {
+  0%, 42% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1) drop-shadow(0 0 18px rgba(53, 240, 0, 0.26));
   }
-  16% {
-    transform: rotateX(18deg) rotateY(28deg) rotateZ(3deg) translateZ(20px);
+  47% {
+    opacity: 1;
+    transform: scale(1.035);
+    filter: brightness(1.55) drop-shadow(0 0 34px rgba(53, 240, 0, 0.82)) drop-shadow(0 0 56px rgba(244, 197, 66, 0.5));
   }
-  33% {
-    transform: rotateX(-16deg) rotateY(180deg) rotateZ(-4deg) translateZ(14px);
+  51% {
+    opacity: 0.14;
+    transform: scale(0.97);
+    filter: brightness(0.75);
   }
-  50% {
-    transform: rotateX(-20deg) rotateY(360deg) rotateZ(4deg) translateZ(26px);
+  54% {
+    opacity: 0.92;
+    transform: scale(1.02);
+    filter: brightness(1.42) drop-shadow(0 0 30px rgba(0, 229, 255, 0.72));
   }
-  68% {
-    transform: rotateX(20deg) rotateY(332deg) rotateZ(-3deg) translateZ(16px);
+  59%, 75% {
+    opacity: 0;
+    transform: scale(0.93);
+    filter: brightness(0.6);
   }
-  84% {
-    transform: rotateX(-14deg) rotateY(386deg) rotateZ(2deg) translateZ(18px);
+  81% {
+    opacity: 1;
+    transform: scale(1.045);
+    filter: brightness(1.6) drop-shadow(0 0 38px rgba(0, 229, 255, 0.82)) drop-shadow(0 0 60px rgba(53, 240, 0, 0.65));
   }
-  100% {
-    transform: rotateX(0deg) rotateY(360deg) rotateZ(0deg) translateZ(0px);
+  90%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1) drop-shadow(0 0 18px rgba(53, 240, 0, 0.26));
   }
 }
 
@@ -855,6 +890,7 @@ body {
 
 /* Respect user reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
+  .hero-flash-blink,
   .hero-3d-rotate,
   .hero-3d-orbit-ring,
   .bg-orb,
@@ -864,6 +900,7 @@ body {
   .pill-dot,
   .install-banner {
     animation: none !important;
+    opacity: 1 !important;
   }
 }
 
