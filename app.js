@@ -5,31 +5,31 @@
   // Direct APK installer files bundled in /downloads/ (Cloudflare Pages ready)
   const APP_LINKS = {
     android: {
-      tag: 'ANDROID APK • v1.4 (22.2 MB)',
-      title: 'Install ALMAI PREDICTOR v1.4 for Android',
-      description: 'Updated with strict verified password authentication, 1s live match sync, full-page AI Support, soccer-spot security shield, and Admin Command upgrades.',
-      buttonText: '⬇ Download & Install APK (22.2 MB)',
+      tag: 'ANDROID APK • v1.5 (22.2 MB)',
+      title: 'Install ALMAI PREDICTOR v1.5 for Android',
+      description: 'Updated with online-only Firebase Auth, borderless Live Flight view, in-app Referral Rewards with Hooray celebration popup, start-page country picker, and bold branding.',
+      buttonText: 'Download & Install APK (22.2 MB)',
       url: 'downloads/almai-predictor-android.apk',
-      filename: 'ALMAI-Predictor-v1.4.apk',
+      filename: 'ALMAI-Predictor-v1.5.apk',
       showAlt: true,
       steps: [
         '<strong>1.</strong> Tap <em>Download &amp; Install APK</em> below.',
-        '<strong>2.</strong> Open the downloaded <code>ALMAI-Predictor-v1.4.apk</code> file.',
+        '<strong>2.</strong> Open the downloaded <code>ALMAI-Predictor-v1.5.apk</code> file.',
         '<strong>3.</strong> Allow installs from browser if prompted, then tap <em>Install</em>.'
       ]
     },
     ios: {
       tag: 'IOS • IPHONE & IPAD',
       title: 'Install ALMAI PREDICTOR on iOS',
-      description: 'Get the iOS release link or instant WhatsApp installation assistance for your iPhone or iPad.',
-      buttonText: '💬 Request iOS Invite on WhatsApp',
+      description: 'Get the iOS release invite or instant WhatsApp installation assistance for your iPhone or iPad.',
+      buttonText: 'Request iOS Invite on WhatsApp',
       url: 'https://wa.me/447455909204?text=Hello%20ALMAI%20PREDICTOR%2C%20I%20would%20like%20the%20iOS%20install%20link.',
       filename: null,
       showAlt: false,
       steps: [
-        '<strong>1.</strong> Tap the button below to message our support desk on WhatsApp (+44 7455 909204).',
+        '<strong>1.</strong> Tap the button below to message our live support desk on WhatsApp.',
         '<strong>2.</strong> Receive your direct TestFlight / iOS installation invite.',
-        '<strong>3.</strong> Or tap Safari Share → <em>Add to Home Screen</em> for instant access.'
+        '<strong>3.</strong> Or tap Safari Share &rarr; <em>Add to Home Screen</em> for instant access.'
       ]
     }
   };
@@ -42,11 +42,15 @@
   const installModalText = document.getElementById('installModalText');
   const installSteps = document.getElementById('installSteps');
   const modalDownloadLink = document.getElementById('modalDownloadLink');
+  const modalDownloadText = document.getElementById('modalDownloadText');
   const modalAltLink = document.getElementById('modalAltLink');
   const closeModalBtn = document.getElementById('closeModalBtn');
   const modalDismissBtn = document.getElementById('modalDismissBtn');
   const yearNow = document.getElementById('yearNow');
   const scrollProgress = document.getElementById('scrollProgress');
+
+  const prefersReducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (yearNow) {
     yearNow.textContent = String(new Date().getFullYear());
@@ -78,7 +82,11 @@
     if (installSteps) {
       installSteps.innerHTML = (info.steps || []).map((s) => '<div>' + s + '</div>').join('');
     }
-    modalDownloadLink.textContent = info.buttonText;
+    if (modalDownloadText) {
+      modalDownloadText.textContent = info.buttonText;
+    } else {
+      modalDownloadLink.textContent = info.buttonText;
+    }
     modalDownloadLink.href = info.url;
     if (info.filename) {
       modalDownloadLink.setAttribute('download', info.filename);
@@ -91,7 +99,7 @@
     if (modalAltLink) {
       modalAltLink.hidden = !info.showAlt;
       if (info.showAlt) {
-        modalAltLink.setAttribute('download', 'ALMAI-Predictor-v1.4-32bit.apk');
+        modalAltLink.setAttribute('download', 'ALMAI-Predictor-v1.5-32bit.apk');
       }
     }
     installModal.hidden = false;
@@ -138,9 +146,6 @@
   }
 
   // Interactive 3D hover tilt on cards (desktop pointer devices)
-  const prefersReducedMotion = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   if (!prefersReducedMotion) {
     document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('mousemove', (e) => {
