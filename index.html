@@ -1,39 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Welcome to ALMAI PREDICTOR — Smarter football intelligence, live flight hub, and official mobile app for Android & iOS." />
-  <title>ALMAI PREDICTOR — Official App Portal</title>
+  <meta name="description"
+    content="ALMAIZA PREDICTOR — Smarter football intelligence, live flight hub, and official mobile app for Android and iOS." />
+  <title>ALMAIZA PREDICTOR — Official App Portal</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <!-- Scroll Progress Indicator -->
-  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Dynamic Animated Background Particles & Ambient Orbs -->
-  <canvas id="bgParticles" class="bg-particles" aria-hidden="true"></canvas>
-  <div class="bg-orb orb-green" aria-hidden="true"></div>
-  <div class="bg-orb orb-gold" aria-hidden="true"></div>
-  <div class="bg-orb orb-cyan" aria-hidden="true"></div>
+<body>
+  <!-- Flat Emerald Scroll Progress Indicator -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Minimal Sticky Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#welcome" class="brand" aria-label="ALMAI PREDICTOR Home">
+      <a href="#welcome" class="brand" aria-label="ALMAIZA PREDICTOR Home">
         <span class="brand-mark" aria-hidden="true">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 2L11 13" />
             <path d="M22 2L15 22L11 13L2 9L22 2Z" />
           </svg>
         </span>
-        <span class="brand-name">ALMAI <em>PREDICTOR</em></span>
+        <span class="brand-name">ALMAIZA <em>PREDICTOR</em></span>
       </a>
 
       <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false" type="button">
-        <span></span>
-        <span></span>
-        <span></span>
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
       </button>
 
       <nav id="navLinks" class="nav-links" aria-label="Main navigation">
@@ -46,61 +47,68 @@
   </header>
 
   <main>
-    <!-- 1. WELCOME HERO WITH BLINKING / FLASH INTERVAL TITLE -->
+    <!-- 1. START-PAGE INSPIRED HERO SECTION -->
     <section id="welcome" class="hero">
-      <div class="container hero-content reveal">
-        <div class="hero-3d-stage">
-          <div class="hero-3d-orbit-ring" aria-hidden="true"></div>
-          <h1 class="hero-title hero-flash-blink" aria-label="WELCOME TO ALMAI PREDICTOR">
-            <span class="hero-line-top">WELCOME TO</span>
-            <span class="gradient-text hero-line-brand">ALMAI PREDICTOR</span>
-          </h1>
-        </div>
+      <div class="container hero-content">
+        <h1 class="hero-title" aria-label="ALMAIZA PREDICTOR">
+          <span class="hero-line-primary">ALMAIZA</span>
+          <span class="hero-line-secondary">PREDICTOR</span>
+        </h1>
 
         <p class="hero-subtitle">
-          Your official gateway to smarter football predictions and live flight intelligence —
-          fast, secure, and built for mobile.
+          Smarter football predictions and real-time flight intelligence —
+          clean, fast, and engineered for mobile.
         </p>
 
         <div class="hero-actions">
-          <button class="install-btn btn-android shimmer-cta" data-install="android" type="button">
+          <button class="install-btn btn-primary" data-install="android" type="button">
             <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="currentColor" d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.86 3.22a11.4 11.4 0 0 0-9.52 0L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.7 10.7 0 0 0 1 18h22a10.7 10.7 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
+              <path fill="currentColor"
+                d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.86 3.22a11.4 11.4 0 0 0-9.52 0L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.7 10.7 0 0 0 1 18h22a10.7 10.7 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
             </svg>
             <span class="btn-copy">
-              <small>GET IT ON</small>
-              <strong>Install for Android</strong>
+              <small>GET STARTED</small>
+              <strong>INSTALL FOR ANDROID</strong>
             </span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
           </button>
 
-          <button class="install-btn btn-ios shimmer-cta" data-install="ios" type="button">
+          <button class="install-btn btn-outlined" data-install="ios" type="button">
             <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="currentColor" d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+              <path fill="currentColor"
+                d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
             </svg>
             <span class="btn-copy">
-              <small>DOWNLOAD FOR</small>
-              <strong>Install for iOS</strong>
+              <small>IPHONE &amp; IPAD</small>
+              <strong>INSTALL FOR IOS</strong>
             </span>
           </button>
         </div>
 
         <div class="hero-trust-strip">
           <div class="trust-item">
-            <svg class="trust-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg class="trust-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
               <polyline points="12 7 12 12 15 14" />
             </svg>
             <span>1-Second Live Match Sync</span>
           </div>
           <div class="trust-item">
-            <svg class="trust-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg class="trust-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               <polyline points="9 12 11 14 15 10" />
             </svg>
-            <span>Firebase Verified Security</span>
+            <span>Verified Security</span>
           </div>
           <div class="trust-item">
-            <svg class="trust-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg class="trust-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
               <circle cx="9" cy="7" r="4" />
               <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -114,45 +122,75 @@
 
     <!-- 2. ABOUT US -->
     <section id="about" class="section">
-      <div class="container reveal">
+      <div class="container">
         <span class="section-tag">ABOUT US</span>
-        <h2 class="section-heading">Built for Speed, Clarity &amp; <span class="accent-gold">Winning Insights</span></h2>
+        <h2 class="section-heading">BUILT FOR SPEED, CLARITY &amp; <span class="accent-green">PRECISION</span></h2>
         <p class="section-lead">
-          <strong>ALMAI PREDICTOR</strong> is a mobile-first sports intelligence and live flight analytics platform engineered in Nairobi for fans and players who demand accuracy, speed, and transparency.
+          <strong>ALMAIZA PREDICTOR</strong> is a mobile-first sports intelligence and live flight analytics platform
+          engineered in Nairobi for fans and players who demand accuracy, speed, and transparency.
         </p>
 
-        <!-- Expanded About Us Story Panel -->
-        <div class="about-story-card reveal">
+        <!-- Mission & Metrics Panel -->
+        <div class="about-story-card">
           <div class="about-story-copy">
             <div class="about-eyebrow">
-              <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
               <span>OUR MISSION &amp; ENGINEERING</span>
             </div>
             <h3>Data-Driven Predictions Without the Noise</h3>
             <p>
-              We built ALMAI PREDICTOR to replace guesswork with clean, verifiable analytics. Behind every match card sits a statistical Dixon-Coles probability engine synced every second with live fixture feeds, paired with a lightweight live flight window and full-page AI plus human support.
+              We built ALMAIZA PREDICTOR to replace guesswork with clean, verifiable analytics. Behind every match card
+              sits a statistical Dixon-Coles probability engine synced every second with live fixture feeds, paired with
+              a lightweight live flight window and full-page AI plus human support.
             </p>
             <p>
-              Whether you are checking multi-market football probabilities, tracking real-time momentum, or inviting friends through our in-app referral rewards program, every detail is optimized for instant mobile responsiveness and hardened account security.
+              Whether you are checking multi-market football probabilities, tracking real-time momentum, or inviting
+              friends through our in-app referral rewards program, every detail is optimized for instant mobile
+              responsiveness and hardened account security.
             </p>
           </div>
 
           <div class="about-metrics-grid">
             <div class="metric-tile">
+              <svg class="metric-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
               <span class="metric-value accent-green">1s</span>
               <span class="metric-label">Live Match Refresh Cycle</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-value accent-gold">24/7</span>
+              <svg class="metric-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                <path
+                  d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+              </svg>
+              <span class="metric-value">24/7</span>
               <span class="metric-label">AI &amp; Live Human Desk</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-value accent-cyan">100%</span>
+              <svg class="metric-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="0" ry="0" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span class="metric-value">100%</span>
               <span class="metric-label">Online Firebase Auth</span>
             </div>
             <div class="metric-tile">
+              <svg class="metric-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 12 20 22 4 22 4 12" />
+                <rect x="2" y="7" width="20" height="5" />
+                <line x1="12" y1="22" x2="12" y2="7" />
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+              </svg>
               <span class="metric-value accent-green">KES 100</span>
               <span class="metric-label">In-App Referral Bonus</span>
             </div>
@@ -160,9 +198,10 @@
         </div>
 
         <div class="pillars-grid">
-          <article class="pillar-card tilt-card reveal delay-1">
-            <div class="pillar-icon-wrap float-icon" aria-hidden="true">
-              <svg class="pillar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <article class="pillar-card">
+            <div class="pillar-icon-wrap" aria-hidden="true">
+              <svg class="pillar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10" />
                 <polygon points="12 7 16 10 14.5 14.8 9.5 14.8 8 10 12 7" />
                 <line x1="12" y1="2" x2="12" y2="7" />
@@ -173,31 +212,37 @@
               </svg>
             </div>
             <h3>Smart Football AI</h3>
-            <p>Live match updates synced every second with clear Dixon-Coles probabilities, expected goals, and verified fixtures.</p>
+            <p>Live match updates synced every second with clear Dixon-Coles probabilities, expected goals, and verified
+              fixtures.</p>
           </article>
 
-          <article class="pillar-card tilt-card reveal delay-2">
-            <div class="pillar-icon-wrap float-icon float-delay-1" aria-hidden="true">
-              <svg class="pillar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <article class="pillar-card">
+            <div class="pillar-icon-wrap" aria-hidden="true">
+              <svg class="pillar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-                <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                <path
+                  d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
                 <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
                 <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
               </svg>
             </div>
             <h3>Live Flight Hub</h3>
-            <p>Seamless, borderless live flight window engineered for low-latency mobile viewing and smooth real-time tracking.</p>
+            <p>Seamless, borderless live flight window engineered for low-latency mobile viewing and smooth real-time
+              tracking.</p>
           </article>
 
-          <article class="pillar-card tilt-card reveal delay-3">
-            <div class="pillar-icon-wrap float-icon float-delay-2" aria-hidden="true">
-              <svg class="pillar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <article class="pillar-card">
+            <div class="pillar-icon-wrap" aria-hidden="true">
+              <svg class="pillar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <polyline points="9 12 11.2 14.2 15.5 9.8" />
               </svg>
             </div>
             <h3>Protected &amp; Instant Support</h3>
-            <p>Hardened soccer-spot security shield, online Firebase verification, and full-page AI plus human support ready anytime.</p>
+            <p>Hardened soccer-spot security shield, online Firebase verification, and full-page AI plus human support
+              ready anytime.</p>
           </article>
         </div>
       </div>
@@ -205,32 +250,40 @@
 
     <!-- 3. INSTALL THE APP -->
     <section id="install" class="section">
-      <div class="container reveal">
+      <div class="container">
         <div class="install-banner">
           <span class="section-tag">GET THE APP</span>
-          <h2 class="section-heading">Ready to Launch?</h2>
+          <h2 class="section-heading">READY TO LAUNCH?</h2>
           <p class="section-lead">
-            Install <strong>ALMAI PREDICTOR v1.5</strong> on your device in seconds, unlock in-app referral rewards, and jump straight into live match insights.
+            Install <strong>ALMAIZA PREDICTOR v1.5</strong> on your device in seconds, unlock in-app referral rewards,
+            and jump straight into live match insights.
           </p>
 
           <div class="hero-actions center-actions">
-            <button class="install-btn btn-android shimmer-cta" data-install="android" type="button">
+            <button class="install-btn btn-primary" data-install="android" type="button">
               <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="currentColor" d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.86 3.22a11.4 11.4 0 0 0-9.52 0L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.7 10.7 0 0 0 1 18h22a10.7 10.7 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
+                <path fill="currentColor"
+                  d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.86 3.22a11.4 11.4 0 0 0-9.52 0L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.7 10.7 0 0 0 1 18h22a10.7 10.7 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
               </svg>
               <span class="btn-copy">
-                <small>ANDROID APK • v1.5</small>
-                <strong>Install for Android</strong>
+                <small>ANDROID APK v1.5</small>
+                <strong>INSTALL FOR ANDROID</strong>
               </span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
             </button>
 
-            <button class="install-btn btn-ios shimmer-cta" data-install="ios" type="button">
+            <button class="install-btn btn-outlined" data-install="ios" type="button">
               <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="currentColor" d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+                <path fill="currentColor"
+                  d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
               </svg>
               <span class="btn-copy">
-                <small>IPHONE &amp; IPAD • v1.5</small>
-                <strong>Install for iOS</strong>
+                <small>IPHONE &amp; IPAD v1.5</small>
+                <strong>INSTALL FOR IOS</strong>
               </span>
             </button>
           </div>
@@ -238,45 +291,50 @@
       </div>
     </section>
 
-    <!-- 4. CONTACT US (No Email Support & No Visible WhatsApp Number) -->
+    <!-- 4. CONTACT US -->
     <section id="contact" class="section">
-      <div class="container reveal">
+      <div class="container">
         <span class="section-tag">CONTACT US</span>
-        <h2 class="section-heading">We're Here to <span class="accent-green">Help</span></h2>
+        <h2 class="section-heading">WE ARE HERE TO <span class="accent-green">HELP</span></h2>
         <p class="section-lead">
           Questions about installing the app, features, or live support? Connect with our support desk directly.
         </p>
 
         <div class="contact-grid contact-grid-two">
-          <div class="contact-card tilt-card reveal delay-1">
+          <div class="contact-card">
             <div class="contact-icon-badge contact-icon-wa" aria-hidden="true">
               <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.66a11.88 11.88 0 0 0 5.75 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41zM12.06 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.9 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                <path
+                  d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.66a11.88 11.88 0 0 0 5.75 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41zM12.06 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.9 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
               </svg>
             </div>
             <span class="contact-label">LIVE WHATSAPP DESK</span>
             <div class="contact-value">Instant Support Chat</div>
             <span class="contact-sub">Fast help for installation, referrals, and account setup</span>
             <div class="contact-actions">
-              <a href="https://wa.me/447455909204?text=Hello%20ALMAI%20PREDICTOR%20Support%2C%20I%20need%20assistance." target="_blank" rel="noopener noreferrer" class="contact-pill wa-btn">
-                <svg class="svg-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              <a href="https://wa.me/447455909204?text=Hello%20ALMAIZA%20PREDICTOR%20Support%2C%20I%20need%20assistance."
+                target="_blank" rel="noopener noreferrer" class="contact-btn wa-btn">
+                <svg class="svg-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                 </svg>
-                <span>Open WhatsApp Chat</span>
+                <span>OPEN WHATSAPP CHAT</span>
               </a>
             </div>
           </div>
 
-          <div class="contact-card tilt-card reveal delay-2">
+          <div class="contact-card">
             <div class="contact-icon-badge contact-icon-loc" aria-hidden="true">
-              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
             </div>
             <span class="contact-label">COMMUNITY &amp; HEADQUARTERS</span>
             <div class="contact-value">Nairobi, Kenya</div>
-            <span class="contact-sub">ALMAI PREDICTOR Operations &amp; Support Hub</span>
+            <span class="contact-sub">ALMAIZA PREDICTOR Operations &amp; Support Hub</span>
           </div>
         </div>
       </div>
@@ -285,35 +343,43 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div><strong>ALMAI PREDICTOR</strong> &nbsp;•&nbsp; Official Mobile App Portal</div>
-      <div class="footer-note">&copy; <span id="yearNow"></span> ALMAI PREDICTOR. All rights reserved.</div>
+      <div class="footer-brand">
+        <strong>ALMAIZA PREDICTOR</strong>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <span>Official Mobile App Portal</span>
+      </div>
+      <div class="footer-note">&copy; <span id="yearNow"></span> ALMAIZA PREDICTOR. All rights reserved.</div>
     </div>
   </footer>
 
-  <!-- Clean Install Modal -->
-  <div id="installModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+  <!-- Flat Sharp-Edged Install Modal -->
+  <div id="installModal" class="modal-backdrop" hidden role="dialog" aria-modal="true"
+    aria-labelledby="installModalTitle">
     <div class="modal-box">
       <button id="closeModalBtn" class="modal-close" aria-label="Close" type="button">
-        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
       <span id="modalPlatformTag" class="section-tag">ANDROID</span>
-      <h3 id="installModalTitle" class="modal-title">Install ALMAI PREDICTOR</h3>
+      <h3 id="installModalTitle" class="modal-title">Install ALMAIZA PREDICTOR</h3>
       <p id="installModalText" class="modal-text"></p>
       <div id="installSteps" class="install-steps"></div>
       <div class="modal-actions">
         <a id="modalDownloadLink" href="downloads/almai-predictor-android.apk" class="modal-primary-btn">
-          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          <span id="modalDownloadText">Download APK</span>
+          <span id="modalDownloadText">DOWNLOAD APK</span>
         </a>
-        <a id="modalAltLink" href="downloads/almai-predictor-android-32bit.apk" class="modal-alt-link" hidden>Older 32-bit Android phone? Download 32-bit APK (20.0 MB)</a>
-        <button id="modalDismissBtn" class="modal-secondary-btn" type="button">Close</button>
+        <a id="modalAltLink" href="downloads/almai-predictor-android-32bit.apk" class="modal-alt-link" hidden>Older
+          32-bit Android phone? Download 32-bit APK (20.0 MB)</a>
+        <button id="modalDismissBtn" class="modal-secondary-btn" type="button">CLOSE</button>
       </div>
     </div>
   </div>
@@ -323,4 +389,5 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>
