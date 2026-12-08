@@ -10,17 +10,17 @@
   // Direct APK installer files bundled in /downloads/ (Cloudflare Pages ready)
   const APP_LINKS = {
     android: {
-      tag: 'ANDROID APK v1.5 (22.2 MB)',
-      title: 'INSTALL ALMAIZA PREDICTOR v1.5',
+      tag: 'ANDROID APK v1.5.1 (22.0 MB)',
+      title: 'INSTALL ALMAIZA PREDICTOR v1.5.1',
       description:
-        'Updated with online Firebase Auth, obsidian start-page UI, borderless Live Flight view, in-app Referral Rewards, and real-time Football AI.',
-      buttonText: 'DOWNLOAD & INSTALL APK (22.2 MB)',
+        'Updated with start-page obsidian Sign In & Sign Up UI, 3-column Soccer AI cards, animated Soccer AI header & circular loader, flat STK/Withdraw/Session-Expired popups, and persistent Firebase sessions.',
+      buttonText: 'DOWNLOAD & INSTALL APK (22.0 MB)',
       url: 'downloads/almai-predictor-android.apk',
-      filename: 'ALMAI-Predictor-v1.5.apk',
+      filename: 'ALMAI-Predictor-v1.5.1.apk',
       showAlt: true,
       steps: [
         '<strong>1.</strong> Tap <em>Download &amp; Install APK</em> below.',
-        '<strong>2.</strong> Open the downloaded <code>ALMAI-Predictor-v1.5.apk</code> file.',
+        '<strong>2.</strong> Open the downloaded <code>ALMAI-Predictor-v1.5.1.apk</code> file.',
         '<strong>3.</strong> Allow installs from browser if prompted, then tap <em>Install</em>.'
       ]
     },
@@ -109,7 +109,7 @@
     if (modalAltLink) {
       modalAltLink.hidden = !info.showAlt;
       if (info.showAlt) {
-        modalAltLink.setAttribute('download', 'ALMAI-Predictor-v1.5-32bit.apk');
+        modalAltLink.setAttribute('download', 'ALMAI-Predictor-v1.5.1-32bit.apk');
       }
     }
 
