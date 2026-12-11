@@ -9,16 +9,16 @@
 
   const APP_LINKS = {
     android: {
-      tag: 'ANDROID APK v1.5.2 (22.0 MB)',
-      title: 'INSTALL ALMAI PREDICTOR v1.5.2',
+      tag: 'ANDROID APK v1.5.3 (22.0 MB)',
+      title: 'INSTALL ALMAI PREDICTOR v1.5.3',
       description: '',
       buttonText: 'DOWNLOAD & INSTALL APK (22.0 MB)',
       url: 'downloads/almai-predictor-android.apk',
-      filename: 'ALMAI-Predictor-v1.5.2.apk',
+      filename: 'ALMAI-Predictor-v1.5.3.apk',
       showAlt: true,
       steps: [
         '<strong>1.</strong> Tap <em>Download &amp; Install APK</em> below.',
-        '<strong>2.</strong> Open the downloaded <code>ALMAI-Predictor-v1.5.2.apk</code> file.',
+        '<strong>2.</strong> Open the downloaded <code>ALMAI-Predictor-v1.5.3.apk</code> file.',
         '<strong>3.</strong> Allow installs from browser if prompted, then tap <em>Install</em>.'
       ]
     },
@@ -110,7 +110,7 @@
     if (modalAltLink) {
       modalAltLink.hidden = !info.showAlt;
       if (info.showAlt) {
-        modalAltLink.setAttribute('download', 'ALMAI-Predictor-v1.5.2-32bit.apk');
+        modalAltLink.setAttribute('download', 'ALMAI-Predictor-v1.5.3-32bit.apk');
       }
     }
 
