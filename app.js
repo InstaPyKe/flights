@@ -1,4 +1,4 @@
-/* ALMAIZA PREDICTOR — Minimalist Portal Interactivity */
+/* ALMAI PREDICTOR — Minimalist Portal Interactivity */
 (function () {
   'use strict';
 
@@ -7,13 +7,11 @@
     '<polyline points="20 6 9 17 4 12" />' +
     '</svg>';
 
-  // Direct APK installer files bundled in /downloads/ (Cloudflare Pages ready)
   const APP_LINKS = {
     android: {
       tag: 'ANDROID APK v1.5.2 (22.0 MB)',
-      title: 'INSTALL ALMAIZA PREDICTOR v1.5.2',
-      description:
-        'Updated with STK-styled Soccer AI payment gate, live Admin Free/Paid Soccer toggle, STK-styled Admin sections, 3-column Soccer AI cards, circular loader, and persistent Firebase sessions.',
+      title: 'INSTALL ALMAI PREDICTOR v1.5.2',
+      description: '',
       buttonText: 'DOWNLOAD & INSTALL APK (22.0 MB)',
       url: 'downloads/almai-predictor-android.apk',
       filename: 'ALMAI-Predictor-v1.5.2.apk',
@@ -26,17 +24,16 @@
     },
     ios: {
       tag: 'IOS — IPHONE & IPAD',
-      title: 'INSTALL ALMAIZA PREDICTOR ON IOS',
-      description:
-        'Get the iOS release invite or instant WhatsApp installation assistance for your iPhone or iPad.',
+      title: 'INSTALL ALMAI PREDICTOR ON IOS',
+      description: '',
       buttonText: 'REQUEST IOS INVITE ON WHATSAPP',
-      url: 'https://wa.me/447455909204?text=Hello%20ALMAIZA%20PREDICTOR%2C%20I%20would%20like%20the%20iOS%20install%20link.',
+      url: 'https://wa.me/447455909204?text=Hello%20ALMAI%20PREDICTOR%2C%20I%20would%20like%20the%20iOS%20install%20link.',
       filename: null,
       showAlt: false,
       steps: [
         '<strong>1.</strong> Tap the button below to message our live support desk on WhatsApp.',
-        '<strong>2.</strong> Receive your direct TestFlight / iOS installation invite.',
-        '<strong>3.</strong> Or tap Safari Share, then <em>Add to Home Screen</em> for instant access.'
+        '<strong>2.</strong> Receive your iOS installation link.',
+        '<strong>3.</strong> Or tap Safari Share, then <em>Add to Home Screen</em> for quick access.'
       ]
     }
   };
@@ -82,7 +79,11 @@
 
     modalPlatformTag.textContent = info.tag;
     installModalTitle.textContent = info.title;
-    installModalText.textContent = info.description;
+    if (installModalText) {
+      const desc = (info.description || '').trim();
+      installModalText.textContent = desc;
+      installModalText.hidden = desc.length === 0;
+    }
 
     if (installSteps) {
       installSteps.innerHTML = (info.steps || [])
