@@ -1,4 +1,4 @@
-/* ALMAI PREDICTOR — Minimalist Portal Interactivity */
+/* ALMAI SOCCER-SPOT — Minimalist Portal Interactivity */
 (function () {
   'use strict';
 
@@ -9,25 +9,25 @@
 
   const APP_LINKS = {
     android: {
-      tag: 'ANDROID APK v1.5.4 (22.2 MB)',
-      title: 'INSTALL ALMAI PREDICTOR v1.5.4',
+      tag: 'ANDROID APK v1.5.5 (21.4 MB)',
+      title: 'INSTALL ALMAI SOCCER-SPOT v1.5.5',
       description: '',
-      buttonText: 'DOWNLOAD & INSTALL APK (22.2 MB)',
+      buttonText: 'DOWNLOAD & INSTALL APK (21.4 MB)',
       url: 'downloads/almai-predictor-android.apk',
-      filename: 'ALMAI-Predictor-v1.5.4.apk',
+      filename: 'ALMAI-Soccer-Spot-v1.5.5.apk',
       showAlt: true,
       steps: [
         '<strong>1.</strong> Tap <em>Download &amp; Install APK</em> below.',
-        '<strong>2.</strong> Open the downloaded <code>ALMAI-Predictor-v1.5.4.apk</code> file.',
+        '<strong>2.</strong> Open the downloaded <code>ALMAI-Soccer-Spot-v1.5.5.apk</code> file.',
         '<strong>3.</strong> Allow installs from browser if prompted, then tap <em>Install</em>.'
       ]
     },
     ios: {
       tag: 'IOS — IPHONE & IPAD',
-      title: 'INSTALL ALMAI PREDICTOR ON IOS',
+      title: 'INSTALL ALMAI SOCCER-SPOT ON IOS',
       description: '',
       buttonText: 'REQUEST IOS INVITE ON WHATSAPP',
-      url: 'https://wa.me/447455909204?text=Hello%20ALMAI%20PREDICTOR%2C%20I%20would%20like%20the%20iOS%20install%20link.',
+      url: 'https://wa.me/447455909204?text=Hello%20ALMAI%20SOCCER-SPOT%2C%20I%20would%20like%20the%20iOS%20install%20link.',
       filename: null,
       showAlt: false,
       steps: [
@@ -110,7 +110,7 @@
     if (modalAltLink) {
       modalAltLink.hidden = !info.showAlt;
       if (info.showAlt) {
-        modalAltLink.setAttribute('download', 'ALMAI-Predictor-v1.5.4-32bit.apk');
+        modalAltLink.setAttribute('download', 'ALMAI-Soccer-Spot-v1.5.5-32bit.apk');
       }
     }
 
