@@ -4,9 +4,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090D" />
   <meta name="description"
     content="ALMAI SOCCER-SPOT — Smarter football predictions, live flight updates, and official mobile app for Android and iOS." />
+  <meta property="og:image" content="assets/almai-icon.png" />
   <title>ALMAI SOCCER-SPOT — Official App Portal</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="assets/almai-icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
@@ -19,11 +23,7 @@
     <div class="container nav-inner">
       <a href="#welcome" class="brand" aria-label="ALMAI SOCCER-SPOT Home">
         <span class="brand-mark" aria-hidden="true">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 2L11 13" />
-            <path d="M22 2L15 22L11 13L2 9L22 2Z" />
-          </svg>
+          <img src="assets/almai-icon-192.png" alt="" class="brand-icon-img" width="38" height="38" />
         </span>
         <span class="brand-name">ALMAI <em>SOCCER-SPOT</em></span>
       </a>
@@ -47,9 +47,37 @@
   </header>
 
   <main>
-    <!-- 1. START-PAGE INSPIRED HERO SECTION -->
+    <!-- 1. START-PAGE INSPIRED HERO SECTION WITH APP ICON BACKDROP -->
     <section id="welcome" class="hero">
+      <!-- Full-bleed faceted obsidian geometric backdrop matching the app icon -->
+      <svg class="hero-faceted-bg" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="heroEmeraldGlow" cx="50%" cy="28%" r="44%">
+            <stop offset="0%" stop-color="#22C55E" stop-opacity="0.16" />
+            <stop offset="48%" stop-color="#22C55E" stop-opacity="0.045" />
+            <stop offset="100%" stop-color="#08090D" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="860" fill="#08090D" />
+        <polygon points="0,0 800,0 320,230" fill="#0E1118" />
+        <polygon points="800,0 1440,0 1180,200" fill="#131722" />
+        <polygon points="1440,0 1440,380 1180,200" fill="#0C0E15" />
+        <polygon points="0,0 320,230 0,410" fill="#10131C" />
+        <polygon points="320,230 1180,200 720,450" fill="#0B0D14" />
+        <polygon points="0,410 490,560 0,720" fill="#0F131B" />
+        <polygon points="1440,380 1440,700 980,540" fill="#111520" />
+        <polygon points="0,720 690,860 0,860" fill="#0D1017" />
+        <polygon points="980,540 1440,700 1440,860" fill="#0A0C12" />
+        <rect width="1440" height="860" fill="url(#heroEmeraldGlow)" />
+      </svg>
+
       <div class="container hero-content">
+        <!-- Seamless App Icon Emblem integrated above the app name -->
+        <div class="hero-icon-stage" aria-hidden="true">
+          <img src="assets/almai-icon.png" alt="ALMAI SOCCER-SPOT App Icon" class="hero-app-icon" width="184"
+            height="184" />
+        </div>
+
         <h1 class="hero-title" aria-label="ALMAI SOCCER-SPOT">
           <span class="hero-line-primary">ALMAI</span>
           <span class="hero-line-secondary">SOCCER-SPOT</span>
@@ -247,6 +275,10 @@
     <section id="install" class="section">
       <div class="container">
         <div class="install-banner">
+          <div class="install-app-lockup">
+            <img src="assets/almai-icon-192.png" alt="ALMAI SOCCER-SPOT Icon" class="install-app-icon" width="60"
+              height="60" />
+          </div>
           <span class="section-tag">GET THE APP</span>
           <h2 class="section-heading">READY TO LAUNCH?</h2>
           <p class="section-lead">
@@ -339,6 +371,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
+        <img src="assets/almai-icon-192.png" alt="" class="footer-icon" width="24" height="24" aria-hidden="true" />
         <strong>ALMAI SOCCER-SPOT</strong>
         <span class="footer-sep" aria-hidden="true">/</span>
         <span>Official Mobile App Portal</span>
@@ -358,6 +391,9 @@
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
+      <div class="modal-icon-wrap" aria-hidden="true">
+        <img src="assets/almai-icon-192.png" alt="" class="modal-app-icon" width="52" height="52" />
+      </div>
       <span id="modalPlatformTag" class="section-tag">ANDROID</span>
       <h3 id="installModalTitle" class="modal-title">Install ALMAI SOCCER-SPOT</h3>
       <p id="installModalText" class="modal-text" hidden></p>

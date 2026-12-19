@@ -1,6 +1,7 @@
-/* ALMAI PREDICTOR — Minimalist Dark Obsidian Portal
-   Adopts the Start Page UI: flat #08090D obsidian background, static bold white
-   typography, flat #22C55E primary green CTA, white-outlined secondary CTA,
+/* ALMAI SOCCER-SPOT — Minimalist Dark Obsidian Portal
+   Adopts the Start Page & App Icon UI: faceted #08090D obsidian backdrop,
+   seamless dark/white/green app icon emblem, static bold white typography,
+   flat #22C55E primary green CTA, white-outlined secondary CTA,
    crisp inline SVG icons, and sharp zero-radius geometry. */
 :root {
   --bg: #08090d;
@@ -81,11 +82,25 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 0;
-  background-color: var(--surface);
-  border: 1px solid var(--border-strong);
+  background-color: var(--bg);
+  border: 1px solid rgba(34, 197, 94, 0.45);
   color: var(--white);
   display: grid;
   place-items: center;
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.brand:hover .brand-mark {
+  border-color: var(--green);
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.25);
+}
+
+.brand-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .brand-name {
@@ -138,18 +153,48 @@ body {
   cursor: pointer;
 }
 
-/* Hero Section — Direct adoption of Start Page (AlmaiWelcomeScreen) */
+/* Hero Section — Direct adoption of Start Page & App Icon Backdrop */
 .hero {
-  min-height: calc(88vh - 70px);
+  position: relative;
+  overflow: hidden;
+  min-height: calc(90vh - 70px);
   display: flex;
   align-items: center;
-  padding: 72px 0 64px;
+  padding: 56px 0 64px;
   text-align: center;
 }
 
+.hero-faceted-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .hero-content {
+  position: relative;
+  z-index: 1;
   max-width: 780px;
   margin: 0 auto;
+}
+
+.hero-icon-stage {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.hero-app-icon {
+  width: clamp(138px, 24vw, 196px);
+  height: clamp(138px, 24vw, 196px);
+  object-fit: contain;
+  display: block;
+  -webkit-mask-image: radial-gradient(circle, #000000 54%, transparent 74%);
+  mask-image: radial-gradient(circle, #000000 54%, transparent 74%);
+  filter: drop-shadow(0 0 28px rgba(34, 197, 94, 0.22));
+  user-select: none;
 }
 
 .hero-title {
@@ -607,6 +652,43 @@ body {
 .footer-brand strong {
   color: var(--white);
   letter-spacing: 0.08em;
+}
+
+.footer-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  display: block;
+}
+
+.install-app-lockup {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.install-app-icon {
+  width: 62px;
+  height: 62px;
+  object-fit: cover;
+  border: 1.5px solid rgba(34, 197, 94, 0.55);
+  box-shadow: 0 0 24px rgba(34, 197, 94, 0.18);
+  display: block;
+}
+
+.modal-icon-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.modal-app-icon {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border: 1.5px solid rgba(34, 197, 94, 0.55);
+  display: block;
 }
 
 .footer-sep {
