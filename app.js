@@ -164,4 +164,54 @@
     },
     { passive: true }
   );
+
+  // Staggered Scroll-Reveal Animations for Page Sections & Cards
+  function initSectionAnimations() {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    document.documentElement.classList.add('anim-ready');
+
+    const revealGroups = [
+      { selector: '#about .section-tag, #about .section-heading, #about .section-lead', cls: 'reveal', step: 70 },
+      { selector: '#about .about-story-card', cls: 'reveal-scale', step: 0 },
+      { selector: '#about .metric-tile', cls: 'reveal', step: 80 },
+      { selector: '#about .pillar-card', cls: 'reveal', step: 100 },
+      { selector: '#install .install-banner', cls: 'reveal-scale', step: 0 },
+      { selector: '#contact .section-tag, #contact .section-heading, #contact .section-lead', cls: 'reveal', step: 70 },
+      { selector: '#contact .contact-card', cls: 'reveal', step: 110 },
+      { selector: '.footer-inner', cls: 'reveal', step: 0 }
+    ];
+
+    const targets = [];
+    revealGroups.forEach((group) => {
+      document.querySelectorAll(group.selector).forEach((el, idx) => {
+        el.classList.add(group.cls);
+        if (group.step > 0) {
+          el.style.setProperty('--reveal-delay', idx * group.step + 'ms');
+        }
+        targets.push(el);
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      targets.forEach((el) => observer.observe(el));
+    } else {
+      targets.forEach((el) => el.classList.add('is-visible'));
+    }
+  }
+
+  initSectionAnimations();
 })();

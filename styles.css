@@ -902,3 +902,208 @@ body {
     max-width: 340px;
   }
 }
+
+/* =========================================================
+   PAGE SECTION ANIMATIONS & MICRO-INTERACTIONS
+   ========================================================= */
+@keyframes almaiHeroReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes almaiIconFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+    filter: drop-shadow(0 0 24px rgba(34, 197, 94, 0.22));
+  }
+  50% {
+    transform: translateY(-7px);
+    filter: drop-shadow(0 6px 34px rgba(34, 197, 94, 0.36));
+  }
+}
+
+@keyframes almaiFacetDrift {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.025) translateY(-6px);
+  }
+}
+
+@keyframes almaiModalPop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hero Choreographed Entrance & Ambient Motion */
+.hero-faceted-bg {
+  animation: almaiFacetDrift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-icon-stage {
+  animation: almaiHeroReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-app-icon {
+  animation: almaiIconFloat 5.2s ease-in-out 0.7s infinite;
+  will-change: transform, filter;
+}
+
+.hero-title {
+  animation: almaiHeroReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero-subtitle {
+  animation: almaiHeroReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-actions {
+  animation: almaiHeroReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.hero-trust-strip {
+  animation: almaiHeroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+/* Scroll-Triggered Staggered Reveal (Progressive Enhancement via .anim-ready) */
+.anim-ready .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.anim-ready .reveal-scale {
+  opacity: 0;
+  transform: translateY(22px) scale(0.96);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.anim-ready .reveal.is-visible,
+.anim-ready .reveal-scale.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Tactile Hover Lift & Emerald Highlight on Cards & Buttons */
+.pillar-card,
+.metric-tile,
+.contact-card,
+.about-story-card,
+.install-banner {
+  position: relative;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.pillar-card::before,
+.contact-card::before,
+.metric-tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--green);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pillar-card:hover,
+.contact-card:hover,
+.metric-tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 197, 94, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.pillar-card:hover::before,
+.contact-card:hover::before,
+.metric-tile:hover::before {
+  transform: scaleX(1);
+}
+
+.install-btn {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.2s ease;
+}
+
+.install-btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 24px rgba(34, 197, 94, 0.28);
+}
+
+.install-btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.btn-arrow {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.install-app-icon {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.install-banner:hover .install-app-icon {
+  transform: scale(1.06);
+  box-shadow: 0 0 32px rgba(34, 197, 94, 0.32);
+}
+
+/* Modal Open Animation */
+.modal-backdrop:not([hidden]) .modal-box {
+  animation: almaiModalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-faceted-bg,
+  .hero-icon-stage,
+  .hero-app-icon,
+  .hero-title,
+  .hero-subtitle,
+  .hero-actions,
+  .hero-trust-strip,
+  .modal-backdrop:not([hidden]) .modal-box {
+    animation: none !important;
+  }
+
+  .anim-ready .reveal,
+  .anim-ready .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
