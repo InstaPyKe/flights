@@ -626,10 +626,11 @@ body {
   border-color: var(--green-hover);
 }
 
-/* Footer — adopts Live Flights green header features (#16A34A + crisp white) */
+/* Footer — adopts Live Flights green footer (#16A34A) & equal 56px height */
 .footer {
   border-top: none;
-  padding: 24px 0;
+  padding: 0;
+  min-height: 56px;
   background-color: #16a34a;
 }
 
@@ -639,6 +640,8 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
+  min-height: 56px;
+  padding: 10px 22px;
   font-size: 0.86rem;
   color: rgba(255, 255, 255, 0.9);
   font-weight: 700;
