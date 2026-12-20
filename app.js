@@ -9,16 +9,16 @@
 
   const APP_LINKS = {
     android: {
-      tag: 'ANDROID APK v1.5.9 (21.4 MB)',
-      title: 'INSTALL ALMAI SOCCER-SPOT v1.5.9',
+      tag: 'ANDROID APK v1.6.0 (21.4 MB)',
+      title: 'INSTALL ALMAI SOCCER-SPOT v1.6.0',
       description: '',
       buttonText: 'DOWNLOAD & INSTALL APK (21.4 MB)',
       url: 'downloads/almai-predictor-android.apk',
-      filename: 'ALMAI-Soccer-Spot-v1.5.9.apk',
+      filename: 'ALMAI-Soccer-Spot-v1.6.0.apk',
       showAlt: true,
       steps: [
         '<strong>1.</strong> Tap <em>Download &amp; Install APK</em> below.',
-        '<strong>2.</strong> Open the downloaded <code>ALMAI-Soccer-Spot-v1.5.9.apk</code> file.',
+        '<strong>2.</strong> Open the downloaded <code>ALMAI-Soccer-Spot-v1.6.0.apk</code> file.',
         '<strong>3.</strong> Allow installs from browser if prompted, then tap <em>Install</em>.'
       ]
     },
@@ -110,7 +110,7 @@
     if (modalAltLink) {
       modalAltLink.hidden = !info.showAlt;
       if (info.showAlt) {
-        modalAltLink.setAttribute('download', 'ALMAI-Soccer-Spot-v1.5.9-32bit.apk');
+        modalAltLink.setAttribute('download', 'ALMAI-Soccer-Spot-v1.6.0-32bit.apk');
       }
     }
 
